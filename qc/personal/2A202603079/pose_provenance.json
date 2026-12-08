@@ -1,0 +1,490 @@
+{
+  "task_id": 37,
+  "job_id": 40,
+  "method": "AI-assisted independent visual annotation of original JPEGs",
+  "reference": "docs/GUIDELINE.md; config/schema/pose17_v1.json",
+  "point_convention": "IDs 1-17; even 2-16 image right; odd 3-17 image left",
+  "other_annotator_pose_consulted": false,
+  "prelabels_consulted": false,
+  "gold_consulted": false,
+  "skeletons": [
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S3",
+      "scope": "IN_SCOPE",
+      "state_counts": {
+        "occluded": 5,
+        "visible": 12
+      },
+      "points": [
+        {
+          "id": 1,
+          "x": 268,
+          "y": 334,
+          "state": "occluded"
+        },
+        {
+          "id": 2,
+          "x": 281,
+          "y": 327,
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "x": 260,
+          "y": 327,
+          "state": "occluded"
+        },
+        {
+          "id": 4,
+          "x": 306,
+          "y": 296,
+          "state": "visible"
+        },
+        {
+          "id": 5,
+          "x": 233,
+          "y": 314,
+          "state": "occluded"
+        },
+        {
+          "id": 6,
+          "x": 329,
+          "y": 341,
+          "state": "visible"
+        },
+        {
+          "id": 7,
+          "x": 254,
+          "y": 347,
+          "state": "occluded"
+        },
+        {
+          "id": 8,
+          "x": 339,
+          "y": 374,
+          "state": "visible"
+        },
+        {
+          "id": 9,
+          "x": 237,
+          "y": 379,
+          "state": "visible"
+        },
+        {
+          "id": 10,
+          "x": 294,
+          "y": 405,
+          "state": "visible"
+        },
+        {
+          "id": 11,
+          "x": 243,
+          "y": 354,
+          "state": "visible"
+        },
+        {
+          "id": 12,
+          "x": 302,
+          "y": 415,
+          "state": "occluded"
+        },
+        {
+          "id": 13,
+          "x": 252,
+          "y": 411,
+          "state": "visible"
+        },
+        {
+          "id": 14,
+          "x": 312,
+          "y": 457,
+          "state": "visible"
+        },
+        {
+          "id": 15,
+          "x": 210,
+          "y": 447,
+          "state": "visible"
+        },
+        {
+          "id": 16,
+          "x": 290,
+          "y": 506,
+          "state": "visible"
+        },
+        {
+          "id": 17,
+          "x": 154,
+          "y": 513,
+          "state": "visible"
+        }
+      ],
+      "review_notes": [
+        "Head is bent forward. Nose, image-left eye/ear, and image-left shoulder are occluded estimates, not visible points.",
+        "Raised image-left wrist is beside the head; image-right wrist rests on the lap.",
+        "Image-right hip is obscured by the lap hand. Both knees and ankles remain in frame."
+      ],
+      "cvat_annotation_id": 6081
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S5",
+      "scope": "IN_SCOPE",
+      "state_counts": {
+        "visible": 10,
+        "occluded": 3,
+        "outside": 4
+      },
+      "points": [
+        {
+          "id": 1,
+          "x": 770,
+          "y": 246,
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "x": 804,
+          "y": 216,
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "x": 757,
+          "y": 216,
+          "state": "visible"
+        },
+        {
+          "id": 4,
+          "x": 824,
+          "y": 206,
+          "state": "occluded"
+        },
+        {
+          "id": 5,
+          "x": 689,
+          "y": 205,
+          "state": "visible"
+        },
+        {
+          "id": 6,
+          "x": 786,
+          "y": 296,
+          "state": "visible"
+        },
+        {
+          "id": 7,
+          "x": 587,
+          "y": 302,
+          "state": "visible"
+        },
+        {
+          "id": 8,
+          "x": 810,
+          "y": 413,
+          "state": "visible"
+        },
+        {
+          "id": 9,
+          "x": 550,
+          "y": 432,
+          "state": "visible"
+        },
+        {
+          "id": 10,
+          "x": 872,
+          "y": 519,
+          "state": "visible"
+        },
+        {
+          "id": 11,
+          "x": 578,
+          "y": 535,
+          "state": "visible"
+        },
+        {
+          "id": 12,
+          "x": 716,
+          "y": 450,
+          "state": "occluded"
+        },
+        {
+          "id": 13,
+          "x": 633,
+          "y": 466,
+          "state": "occluded"
+        },
+        {
+          "id": 14,
+          "x": null,
+          "y": null,
+          "state": "outside"
+        },
+        {
+          "id": 15,
+          "x": null,
+          "y": null,
+          "state": "outside"
+        },
+        {
+          "id": 16,
+          "x": null,
+          "y": null,
+          "state": "outside"
+        },
+        {
+          "id": 17,
+          "x": null,
+          "y": null,
+          "state": "outside"
+        }
+      ],
+      "review_notes": [
+        "Far ear is hidden by the head/hair but its position is inferable.",
+        "Hip centers are inferred beneath the sweater at the top of the trousers and marked occluded.",
+        "Both knee centers and ankles are outside the observable crop; IDs 14-17 are outside and are not scored as visible coordinates."
+      ],
+      "cvat_annotation_id": 6082
+    },
+    {
+      "image": "d22_wa13.jpg",
+      "seat": "S3",
+      "scope": "IN_SCOPE",
+      "state_counts": {
+        "visible": 15,
+        "occluded": 2
+      },
+      "points": [
+        {
+          "id": 1,
+          "x": 254,
+          "y": 435,
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "x": 273,
+          "y": 426,
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "x": 257,
+          "y": 424,
+          "state": "visible"
+        },
+        {
+          "id": 4,
+          "x": 309,
+          "y": 425,
+          "state": "visible"
+        },
+        {
+          "id": 5,
+          "x": 250,
+          "y": 418,
+          "state": "occluded"
+        },
+        {
+          "id": 6,
+          "x": 305,
+          "y": 464,
+          "state": "visible"
+        },
+        {
+          "id": 7,
+          "x": 243,
+          "y": 469,
+          "state": "visible"
+        },
+        {
+          "id": 8,
+          "x": 291,
+          "y": 508,
+          "state": "visible"
+        },
+        {
+          "id": 9,
+          "x": 217,
+          "y": 508,
+          "state": "visible"
+        },
+        {
+          "id": 10,
+          "x": 271,
+          "y": 535,
+          "state": "visible"
+        },
+        {
+          "id": 11,
+          "x": 201,
+          "y": 528,
+          "state": "visible"
+        },
+        {
+          "id": 12,
+          "x": 281,
+          "y": 544,
+          "state": "occluded"
+        },
+        {
+          "id": 13,
+          "x": 232,
+          "y": 539,
+          "state": "visible"
+        },
+        {
+          "id": 14,
+          "x": 266,
+          "y": 575,
+          "state": "visible"
+        },
+        {
+          "id": 15,
+          "x": 201,
+          "y": 569,
+          "state": "visible"
+        },
+        {
+          "id": 16,
+          "x": 245,
+          "y": 612,
+          "state": "visible"
+        },
+        {
+          "id": 17,
+          "x": 143,
+          "y": 609,
+          "state": "visible"
+        }
+      ],
+      "review_notes": [
+        "Child faces image left; the far image-left ear is hidden by the head.",
+        "Image-right hip is covered by the hand/overall overlap and marked occluded.",
+        "Feet reach the bottom crop, but both ankle joints are still visible inside the image."
+      ],
+      "cvat_annotation_id": 6083
+    },
+    {
+      "image": "d22_wa20.jpg",
+      "seat": "S5",
+      "scope": "IN_SCOPE",
+      "state_counts": {
+        "visible": 15,
+        "occluded": 2
+      },
+      "points": [
+        {
+          "id": 1,
+          "x": 705,
+          "y": 297,
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "x": 723,
+          "y": 283,
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "x": 697,
+          "y": 282,
+          "state": "visible"
+        },
+        {
+          "id": 4,
+          "x": 738,
+          "y": 280,
+          "state": "occluded"
+        },
+        {
+          "id": 5,
+          "x": 658,
+          "y": 277,
+          "state": "visible"
+        },
+        {
+          "id": 6,
+          "x": 722,
+          "y": 335,
+          "state": "visible"
+        },
+        {
+          "id": 7,
+          "x": 632,
+          "y": 330,
+          "state": "visible"
+        },
+        {
+          "id": 8,
+          "x": 731,
+          "y": 378,
+          "state": "visible"
+        },
+        {
+          "id": 9,
+          "x": 628,
+          "y": 382,
+          "state": "visible"
+        },
+        {
+          "id": 10,
+          "x": 745,
+          "y": 403,
+          "state": "visible"
+        },
+        {
+          "id": 11,
+          "x": 659,
+          "y": 412,
+          "state": "visible"
+        },
+        {
+          "id": 12,
+          "x": 700,
+          "y": 415,
+          "state": "visible"
+        },
+        {
+          "id": 13,
+          "x": 652,
+          "y": 430,
+          "state": "occluded"
+        },
+        {
+          "id": 14,
+          "x": 758,
+          "y": 457,
+          "state": "visible"
+        },
+        {
+          "id": 15,
+          "x": 650,
+          "y": 465,
+          "state": "visible"
+        },
+        {
+          "id": 16,
+          "x": 815,
+          "y": 514,
+          "state": "visible"
+        },
+        {
+          "id": 17,
+          "x": 678,
+          "y": 509,
+          "state": "visible"
+        }
+      ],
+      "review_notes": [
+        "Child is seated on image-right seat S5. Empty image-left infant carrier does not receive a person skeleton.",
+        "Image-right ear is hidden by hair/head contour; image-left hip is obscured by the lap hand.",
+        "Both knees and ankles are in frame. Image-side ID convention is preserved."
+      ],
+      "cvat_annotation_id": 6084
+    }
+  ],
+  "native_export_verified": true
+}
