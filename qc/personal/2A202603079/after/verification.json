@@ -1,0 +1,79 @@
+[
+  {
+    "kind": "oms",
+    "stage": "after_qc_annotator_response",
+    "task_id": 36,
+    "job_id": 39,
+    "xml": "exports/personal/2A202603079/after/oms.xml",
+    "sha256": "7d366a4c5ecd9a9fc6a0e8fdbab7283688859e437e15e7e0f5dfea933d80f07b",
+    "initial_export_sha256": "b6f41c764aeb27f84459f86e1177b6f9a90116d069b8b6177f7d978185d1a290",
+    "matches_current_cvat": true,
+    "metadata_removed": true,
+    "images": [
+      "d22_wa08.jpg",
+      "d22_wa11.jpg",
+      "d22_wa13.jpg",
+      "d22_wa15.jpg",
+      "d22_wa17.jpg"
+    ],
+    "annotation_ids": [
+      6067,
+      6068,
+      6069,
+      6070,
+      6071,
+      6072,
+      6073,
+      6074,
+      6075,
+      6076,
+      6077,
+      6078,
+      6079,
+      6080
+    ],
+    "qc_final_signoff": false,
+    "summary": {
+      "n_images": 5,
+      "n_boxes": 14,
+      "n_poses": 0,
+      "n_error": 0,
+      "n_review": 4
+    }
+  },
+  {
+    "kind": "pose",
+    "stage": "after_qc_annotator_response",
+    "task_id": 37,
+    "job_id": 40,
+    "xml": "exports/personal/2A202603079/after/pose.xml",
+    "sha256": "e5eaa65a3fbede9f2bb4ce904ddce5c46a9940579946bf75c3347cf115abe1eb",
+    "initial_export_sha256": "00e0c6c193302416447dde54c08702bc3691a8c872d5f9270c98c131fa7b103d",
+    "matches_current_cvat": true,
+    "metadata_removed": true,
+    "images": [
+      "d22_wa08.jpg",
+      "d22_wa13.jpg",
+      "d22_wa20.jpg"
+    ],
+    "annotation_ids": [
+      6082,
+      6081,
+      6083,
+      6084
+    ],
+    "qc_final_signoff": false,
+    "point_states": {
+      "visible": 54,
+      "occluded": 10,
+      "outside": 4
+    },
+    "summary": {
+      "n_images": 3,
+      "n_boxes": 0,
+      "n_poses": 4,
+      "n_error": 0,
+      "n_review": 0
+    }
+  }
+]

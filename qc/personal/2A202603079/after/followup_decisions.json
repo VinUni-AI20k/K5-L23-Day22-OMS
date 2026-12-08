@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Saigon",
+  "student": "Phạm Đức Mạnh",
+  "mssv": "2A202603079",
+  "response_by": "ChatGPT hỗ trợ Payjack123 theo yêu cầu người dùng",
+  "source_commit": "1effb29211e758b8eef3f96197695428353f0513",
+  "initial_independent_commit": "9bbdb849415bac016095f38178b0fdb3131b0d76",
+  "initial_exports_preserved": true,
+  "first_pass_exports_consulted_for_followup": true,
+  "gold_consulted": false,
+  "group_qc_closed": false,
+  "cvat_synchronized": true,
+  "decisions": [
+    {
+      "image": "d22_wa11.jpg",
+      "seat": "S5",
+      "kind": "belt",
+      "point_id": null,
+      "cvat_annotation_id": 6071,
+      "own_before": "unknown",
+      "first_pass": "not_fastened",
+      "after": "unknown",
+      "action": "retained",
+      "reason": "Người cúi sát cửa phải, vùng ngực phía trước và đường dây vai-hông bị khuất. Không thấy dây trên lưng/tay áo không đủ chứng minh not_fastened. Giữ unknown theo guideline; phù hợp dòng confirmed của quangts2531 cho box 6071, dòng đối chiếu OMS nhóm vẫn chờ QC.",
+      "qc_signoff": "individual_belt_already_confirmed_in_qc_log; group_merge_pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S3",
+      "kind": "pose",
+      "point_id": 1,
+      "cvat_annotation_id": 6081,
+      "own_before": {
+        "x": 268.0,
+        "y": 334.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 268.0,
+        "y": 321.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 268.0,
+        "y": 324.0,
+        "state": "occluded"
+      },
+      "action": "updated",
+      "reason": "Giữ occluded: đầu cúi, tóc che phần trên mặt và không định vị chắc đầu mũi nhìn thấy. Đưa tọa độ suy được lên khỏi vùng cằm; không ép visible để khớp lượt đầu.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S3",
+      "kind": "pose",
+      "point_id": 2,
+      "cvat_annotation_id": 6081,
+      "own_before": {
+        "x": 281.0,
+        "y": 327.0,
+        "state": "visible"
+      },
+      "first_pass": {
+        "x": 281.0,
+        "y": 312.0,
+        "state": "occluded"
+      },
+      "after": {
+        "x": 281.0,
+        "y": 313.0,
+        "state": "occluded"
+      },
+      "action": "updated",
+      "reason": "Đổi visible thành occluded: mốc mắt phía phải ảnh nằm dưới tóc khi đầu cúi; chi tiết tối thấp hơn trên mặt không đủ để xác nhận là mắt nhìn rõ.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S3",
+      "kind": "pose",
+      "point_id": 3,
+      "cvat_annotation_id": 6081,
+      "own_before": {
+        "x": 260.0,
+        "y": 327.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 256.0,
+        "y": 315.0,
+        "state": "occluded"
+      },
+      "after": {
+        "x": 258.0,
+        "y": 315.0,
+        "state": "occluded"
+      },
+      "action": "updated",
+      "reason": "Tinh chỉnh tọa độ mắt khuất theo hướng đầu; trạng thái occluded giữ nguyên.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S3",
+      "kind": "pose",
+      "point_id": 5,
+      "cvat_annotation_id": 6081,
+      "own_before": {
+        "x": 233.0,
+        "y": 314.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 229.0,
+        "y": 305.0,
+        "state": "occluded"
+      },
+      "after": {
+        "x": 232.0,
+        "y": 306.0,
+        "state": "occluded"
+      },
+      "action": "updated",
+      "reason": "Tinh chỉnh tọa độ tai xa bị tóc/đầu che; trạng thái occluded giữ nguyên.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S3",
+      "kind": "pose",
+      "point_id": 7,
+      "cvat_annotation_id": 6081,
+      "own_before": {
+        "x": 254.0,
+        "y": 347.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 242.0,
+        "y": 348.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 244.0,
+        "y": 350.0,
+        "state": "occluded"
+      },
+      "action": "updated",
+      "reason": "Giữ occluded: đầu và cánh tay giơ lên che tâm vai trái ảnh; biên bàn tay không được dùng làm mốc vai visible. Chỉnh vị trí suy được theo gốc cánh tay.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S3",
+      "kind": "pose",
+      "point_id": 12,
+      "cvat_annotation_id": 6081,
+      "own_before": {
+        "x": 302.0,
+        "y": 415.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 308.0,
+        "y": 422.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 308.0,
+        "y": 422.0,
+        "state": "visible"
+      },
+      "action": "updated",
+      "reason": "Đổi thành visible và đặt tại (308,422): khớp hông phải ảnh nằm trên vùng quần nhìn thấy, ra ngoài vùng bàn tay phủ trên đùi; điểm cũ quá sát mép bàn tay.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S5",
+      "kind": "pose",
+      "point_id": 6,
+      "cvat_annotation_id": 6082,
+      "own_before": {
+        "x": 786.0,
+        "y": 296.0,
+        "state": "visible"
+      },
+      "first_pass": {
+        "x": 796.0,
+        "y": 316.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 796.0,
+        "y": 316.0,
+        "state": "visible"
+      },
+      "action": "updated",
+      "reason": "Sửa vai phải ảnh từ điểm gần cổ lên tâm đầu cánh tay trên tay áo: (796,316), visible; phù hợp ảnh và nhận xét QC.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S5",
+      "kind": "pose",
+      "point_id": 7,
+      "cvat_annotation_id": 6082,
+      "own_before": {
+        "x": 587.0,
+        "y": 302.0,
+        "state": "visible"
+      },
+      "first_pass": {
+        "x": 602.0,
+        "y": 320.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 602.0,
+        "y": 320.0,
+        "state": "visible"
+      },
+      "action": "updated",
+      "reason": "Sửa vai trái ảnh vào tâm đầu cánh tay: (602,320), visible; điểm cũ nằm cao và lệch trái.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S5",
+      "kind": "pose",
+      "point_id": 12,
+      "cvat_annotation_id": 6082,
+      "own_before": {
+        "x": 716.0,
+        "y": 450.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 734.0,
+        "y": 488.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 734.0,
+        "y": 488.0,
+        "state": "visible"
+      },
+      "action": "updated",
+      "reason": "Đặt hông phải ảnh tại (734,488), visible: vùng gốc đùi/quần nhìn thấy và không bị tay hoặc vật khác che. Bóng tối, quần áo thường không tự tạo cờ occluded.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S5",
+      "kind": "pose",
+      "point_id": 13,
+      "cvat_annotation_id": 6082,
+      "own_before": {
+        "x": 633.0,
+        "y": 466.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 645.0,
+        "y": 492.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 645.0,
+        "y": 492.0,
+        "state": "visible"
+      },
+      "action": "updated",
+      "reason": "Đặt hông trái ảnh tại (645,492), visible: gốc đùi quan sát được; điểm cũ nằm cao gần eo. Giữ IDs 14-17 outside.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa13.jpg",
+      "seat": "S3",
+      "kind": "pose",
+      "point_id": 12,
+      "cvat_annotation_id": 6083,
+      "own_before": {
+        "x": 281.0,
+        "y": 544.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 266.0,
+        "y": 548.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 281.0,
+        "y": 544.0,
+        "state": "occluded"
+      },
+      "action": "retained",
+      "reason": "Giữ (281,544), occluded: bàn tay/vùng yếm phủ tâm hông phải ảnh; vẫn suy được vị trí từ thân và đùi. Đây là đề xuất người gán để QC kiểm lại.",
+      "qc_signoff": "pending"
+    },
+    {
+      "image": "d22_wa20.jpg",
+      "seat": "S5",
+      "kind": "pose",
+      "point_id": 13,
+      "cvat_annotation_id": 6084,
+      "own_before": {
+        "x": 652.0,
+        "y": 430.0,
+        "state": "occluded"
+      },
+      "first_pass": {
+        "x": 644.0,
+        "y": 418.0,
+        "state": "visible"
+      },
+      "after": {
+        "x": 652.0,
+        "y": 430.0,
+        "state": "occluded"
+      },
+      "action": "retained",
+      "reason": "Giữ (652,430), occluded: bàn tay băng qua vùng hông trái ảnh; phần quần nhìn thấy cạnh đó không làm tâm khớp hết bị che.",
+      "qc_signoff": "pending"
+    }
+  ],
+  "native_export_verified": true,
+  "changed_pose_points": 10
+}

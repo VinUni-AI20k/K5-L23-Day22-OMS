@@ -1,0 +1,495 @@
+{
+  "task_id": 37,
+  "job_id": 40,
+  "method": "AI-assisted visual recheck and comparison of exported independent/first-pass annotations",
+  "reference": "docs/GUIDELINE.md; config/schema/pose17_v1.json",
+  "point_convention": "IDs 1-17; even 2-16 image right; odd 3-17 image left",
+  "other_annotator_pose_consulted": true,
+  "prelabels_consulted": false,
+  "gold_consulted": false,
+  "skeletons": [
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S3",
+      "scope": "IN_SCOPE",
+      "state_counts": {
+        "visible": 12,
+        "occluded": 5
+      },
+      "points": [
+        {
+          "id": 17,
+          "x": 154.0,
+          "y": 513.0,
+          "state": "visible"
+        },
+        {
+          "id": 16,
+          "x": 290.0,
+          "y": 506.0,
+          "state": "visible"
+        },
+        {
+          "id": 1,
+          "x": 268.0,
+          "y": 324.0,
+          "state": "occluded"
+        },
+        {
+          "id": 2,
+          "x": 281.0,
+          "y": 313.0,
+          "state": "occluded"
+        },
+        {
+          "id": 3,
+          "x": 258.0,
+          "y": 315.0,
+          "state": "occluded"
+        },
+        {
+          "id": 4,
+          "x": 306.0,
+          "y": 296.0,
+          "state": "visible"
+        },
+        {
+          "id": 5,
+          "x": 232.0,
+          "y": 306.0,
+          "state": "occluded"
+        },
+        {
+          "id": 6,
+          "x": 329.0,
+          "y": 341.0,
+          "state": "visible"
+        },
+        {
+          "id": 7,
+          "x": 244.0,
+          "y": 350.0,
+          "state": "occluded"
+        },
+        {
+          "id": 8,
+          "x": 339.0,
+          "y": 374.0,
+          "state": "visible"
+        },
+        {
+          "id": 9,
+          "x": 237.0,
+          "y": 379.0,
+          "state": "visible"
+        },
+        {
+          "id": 10,
+          "x": 294.0,
+          "y": 405.0,
+          "state": "visible"
+        },
+        {
+          "id": 11,
+          "x": 243.0,
+          "y": 354.0,
+          "state": "visible"
+        },
+        {
+          "id": 12,
+          "x": 308.0,
+          "y": 422.0,
+          "state": "visible"
+        },
+        {
+          "id": 13,
+          "x": 252.0,
+          "y": 411.0,
+          "state": "visible"
+        },
+        {
+          "id": 14,
+          "x": 312.0,
+          "y": 457.0,
+          "state": "visible"
+        },
+        {
+          "id": 15,
+          "x": 210.0,
+          "y": 447.0,
+          "state": "visible"
+        }
+      ],
+      "review_notes": [
+        "Giữ occluded: đầu cúi, tóc che phần trên mặt và không định vị chắc đầu mũi nhìn thấy. Đưa tọa độ suy được lên khỏi vùng cằm; không ép visible để khớp lượt đầu.",
+        "Đổi visible thành occluded: mốc mắt phía phải ảnh nằm dưới tóc khi đầu cúi; chi tiết tối thấp hơn trên mặt không đủ để xác nhận là mắt nhìn rõ.",
+        "Tinh chỉnh tọa độ mắt khuất theo hướng đầu; trạng thái occluded giữ nguyên.",
+        "Tinh chỉnh tọa độ tai xa bị tóc/đầu che; trạng thái occluded giữ nguyên.",
+        "Giữ occluded: đầu và cánh tay giơ lên che tâm vai trái ảnh; biên bàn tay không được dùng làm mốc vai visible. Chỉnh vị trí suy được theo gốc cánh tay.",
+        "Đổi thành visible và đặt tại (308,422): khớp hông phải ảnh nằm trên vùng quần nhìn thấy, ra ngoài vùng bàn tay phủ trên đùi; điểm cũ quá sát mép bàn tay."
+      ],
+      "cvat_annotation_id": 6081
+    },
+    {
+      "image": "d22_wa08.jpg",
+      "seat": "S5",
+      "scope": "IN_SCOPE",
+      "state_counts": {
+        "visible": 12,
+        "occluded": 1,
+        "outside": 4
+      },
+      "points": [
+        {
+          "id": 1,
+          "x": 770.0,
+          "y": 246.0,
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "x": 804.0,
+          "y": 216.0,
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "x": 757.0,
+          "y": 216.0,
+          "state": "visible"
+        },
+        {
+          "id": 4,
+          "x": 824.0,
+          "y": 206.0,
+          "state": "occluded"
+        },
+        {
+          "id": 5,
+          "x": 689.0,
+          "y": 205.0,
+          "state": "visible"
+        },
+        {
+          "id": 6,
+          "x": 796.0,
+          "y": 316.0,
+          "state": "visible"
+        },
+        {
+          "id": 7,
+          "x": 602.0,
+          "y": 320.0,
+          "state": "visible"
+        },
+        {
+          "id": 8,
+          "x": 810.0,
+          "y": 413.0,
+          "state": "visible"
+        },
+        {
+          "id": 9,
+          "x": 550.0,
+          "y": 432.0,
+          "state": "visible"
+        },
+        {
+          "id": 10,
+          "x": 872.0,
+          "y": 519.0,
+          "state": "visible"
+        },
+        {
+          "id": 11,
+          "x": 578.0,
+          "y": 535.0,
+          "state": "visible"
+        },
+        {
+          "id": 12,
+          "x": 734.0,
+          "y": 488.0,
+          "state": "visible"
+        },
+        {
+          "id": 13,
+          "x": 645.0,
+          "y": 492.0,
+          "state": "visible"
+        },
+        {
+          "id": 14,
+          "x": 0.0,
+          "y": 0.0,
+          "state": "outside"
+        },
+        {
+          "id": 15,
+          "x": 0.0,
+          "y": 0.0,
+          "state": "outside"
+        },
+        {
+          "id": 16,
+          "x": 0.0,
+          "y": 0.0,
+          "state": "outside"
+        },
+        {
+          "id": 17,
+          "x": 0.0,
+          "y": 0.0,
+          "state": "outside"
+        }
+      ],
+      "review_notes": [
+        "Sửa vai phải ảnh từ điểm gần cổ lên tâm đầu cánh tay trên tay áo: (796,316), visible; phù hợp ảnh và nhận xét QC.",
+        "Sửa vai trái ảnh vào tâm đầu cánh tay: (602,320), visible; điểm cũ nằm cao và lệch trái.",
+        "Đặt hông phải ảnh tại (734,488), visible: vùng gốc đùi/quần nhìn thấy và không bị tay hoặc vật khác che. Bóng tối, quần áo thường không tự tạo cờ occluded.",
+        "Đặt hông trái ảnh tại (645,492), visible: gốc đùi quan sát được; điểm cũ nằm cao gần eo. Giữ IDs 14-17 outside."
+      ],
+      "cvat_annotation_id": 6082
+    },
+    {
+      "image": "d22_wa13.jpg",
+      "seat": "S3",
+      "scope": "IN_SCOPE",
+      "state_counts": {
+        "visible": 15,
+        "occluded": 2
+      },
+      "points": [
+        {
+          "id": 1,
+          "x": 254.0,
+          "y": 435.0,
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "x": 273.0,
+          "y": 426.0,
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "x": 257.0,
+          "y": 424.0,
+          "state": "visible"
+        },
+        {
+          "id": 4,
+          "x": 309.0,
+          "y": 425.0,
+          "state": "visible"
+        },
+        {
+          "id": 5,
+          "x": 250.0,
+          "y": 418.0,
+          "state": "occluded"
+        },
+        {
+          "id": 6,
+          "x": 305.0,
+          "y": 464.0,
+          "state": "visible"
+        },
+        {
+          "id": 7,
+          "x": 243.0,
+          "y": 469.0,
+          "state": "visible"
+        },
+        {
+          "id": 8,
+          "x": 291.0,
+          "y": 508.0,
+          "state": "visible"
+        },
+        {
+          "id": 9,
+          "x": 217.0,
+          "y": 508.0,
+          "state": "visible"
+        },
+        {
+          "id": 10,
+          "x": 271.0,
+          "y": 535.0,
+          "state": "visible"
+        },
+        {
+          "id": 11,
+          "x": 201.0,
+          "y": 528.0,
+          "state": "visible"
+        },
+        {
+          "id": 12,
+          "x": 281.0,
+          "y": 544.0,
+          "state": "occluded"
+        },
+        {
+          "id": 13,
+          "x": 232.0,
+          "y": 539.0,
+          "state": "visible"
+        },
+        {
+          "id": 14,
+          "x": 266.0,
+          "y": 575.0,
+          "state": "visible"
+        },
+        {
+          "id": 15,
+          "x": 201.0,
+          "y": 569.0,
+          "state": "visible"
+        },
+        {
+          "id": 16,
+          "x": 245.0,
+          "y": 612.0,
+          "state": "visible"
+        },
+        {
+          "id": 17,
+          "x": 143.0,
+          "y": 609.0,
+          "state": "visible"
+        }
+      ],
+      "review_notes": [
+        "Giữ (281,544), occluded: bàn tay/vùng yếm phủ tâm hông phải ảnh; vẫn suy được vị trí từ thân và đùi. Đây là đề xuất người gán để QC kiểm lại."
+      ],
+      "cvat_annotation_id": 6083
+    },
+    {
+      "image": "d22_wa20.jpg",
+      "seat": "S5",
+      "scope": "IN_SCOPE",
+      "state_counts": {
+        "visible": 15,
+        "occluded": 2
+      },
+      "points": [
+        {
+          "id": 17,
+          "x": 678.0,
+          "y": 509.0,
+          "state": "visible"
+        },
+        {
+          "id": 1,
+          "x": 705.0,
+          "y": 297.0,
+          "state": "visible"
+        },
+        {
+          "id": 2,
+          "x": 723.0,
+          "y": 283.0,
+          "state": "visible"
+        },
+        {
+          "id": 3,
+          "x": 697.0,
+          "y": 282.0,
+          "state": "visible"
+        },
+        {
+          "id": 4,
+          "x": 738.0,
+          "y": 280.0,
+          "state": "occluded"
+        },
+        {
+          "id": 5,
+          "x": 658.0,
+          "y": 277.0,
+          "state": "visible"
+        },
+        {
+          "id": 6,
+          "x": 722.0,
+          "y": 335.0,
+          "state": "visible"
+        },
+        {
+          "id": 7,
+          "x": 632.0,
+          "y": 330.0,
+          "state": "visible"
+        },
+        {
+          "id": 8,
+          "x": 731.0,
+          "y": 378.0,
+          "state": "visible"
+        },
+        {
+          "id": 9,
+          "x": 628.0,
+          "y": 382.0,
+          "state": "visible"
+        },
+        {
+          "id": 10,
+          "x": 745.0,
+          "y": 403.0,
+          "state": "visible"
+        },
+        {
+          "id": 11,
+          "x": 659.0,
+          "y": 412.0,
+          "state": "visible"
+        },
+        {
+          "id": 12,
+          "x": 700.0,
+          "y": 415.0,
+          "state": "visible"
+        },
+        {
+          "id": 13,
+          "x": 652.0,
+          "y": 430.0,
+          "state": "occluded"
+        },
+        {
+          "id": 14,
+          "x": 758.0,
+          "y": 457.0,
+          "state": "visible"
+        },
+        {
+          "id": 15,
+          "x": 650.0,
+          "y": 465.0,
+          "state": "visible"
+        },
+        {
+          "id": 16,
+          "x": 815.0,
+          "y": 514.0,
+          "state": "visible"
+        }
+      ],
+      "review_notes": [
+        "Giữ (652,430), occluded: bàn tay băng qua vùng hông trái ảnh; phần quần nhìn thấy cạnh đó không làm tâm khớp hết bị che."
+      ],
+      "cvat_annotation_id": 6084
+    }
+  ],
+  "native_export_verified": true,
+  "stage": "after_qc_annotator_response",
+  "initial_independent_commit": "9bbdb849415bac016095f38178b0fdb3131b0d76",
+  "first_pass_exports_consulted_for_followup": true,
+  "initial_generation_consulted_other_annotator": false,
+  "qc_signoff_pending": true
+}
