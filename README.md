@@ -6,6 +6,20 @@ Nhóm thực hành gán box, thuộc tính ghế và pose 17 điểm trong CVAT.
 
 Bắt đầu bằng [fork và clone](STUDENT_LAB.md#bước-0--fork-và-clone). Nộp URL fork public của nhóm theo [hướng dẫn nộp bài](SUBMISSION.md#tên-repo-nộp).
 
+## Phân công nhóm
+
+| Thành viên GitHub | Vai trò | Phần việc |
+|---|---|---|
+| `rifujin123` | Gán ảnh trống A | Gán OMS cho `w01`–`w05`; gán pose cho `w01`, `w03`, `w04`, `w05`. |
+| `truonggiangbg00-ctrl` | Gán ảnh trống B | Gán OMS cho `w06`–`w10`; gán pose cho `w08`, `w09`, `w13`, `w20`. |
+| `viewer1102` | Sửa prelabel | Sửa box OMS cho `w11`–`w20`, đối chiếu ảnh và guideline. |
+| `Payjack123` | Gán độc lập lần hai | Gán lại OMS cho `w08`, `w11`, `w13`, `w15`, `w17`; gán lại pose cho `w08`, `w13`, `w20`. |
+| `quangts2531` | Reviewer và QC | Đối chiếu hai lượt gán, xử lý bất đồng, điền phiếu QC và review log, chạy checker và đề xuất quyết định bàn giao. |
+
+Với `w13` và `w20`, `viewer1102` phụ trách box OMS và `truonggiangbg00-ctrl` phụ trách pose; hai người đối chiếu thuộc tính `seat`. Người gán độc lập dùng task riêng và giữ hai bản riêng cho đến khi cả hai lượt đã export.
+
+Điền họ tên, MSSV và phần việc vào [TEAM.md](TEAM.md); mỗi thành viên viết báo cáo cá nhân theo [hướng dẫn nộp](SUBMISSION.md).
+
 | Tài liệu | Việc |
 |---|---|
 | [STUDENT_LAB.md](STUDENT_LAB.md) | đề bài 3–4 giờ, nhóm 4–5 người |
