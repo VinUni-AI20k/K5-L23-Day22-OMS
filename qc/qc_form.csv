@@ -1,9 +1,9 @@
 item,question,answer,evidence,reviewer
-1,Mọi person kể cả trẻ đã có box?,no,"Chưa có OMS nhóm cuối. Ảnh/prelabel wa11 còn thiếu person S5; wa13 wa17 wa18 wa20 còn thiếu person child; kiểm lại trước bàn giao.",quangts2531
-2,Mọi child_seat kể cả ghế trống đã có box?,no,"OMS Khôi wa05 chưa có box cho child_seat trống S3 nhìn thấy trong ảnh; chưa có XML nhóm cuối để xác nhận đủ 20 ảnh.",quangts2531
-3,Seat đúng seat map và trùng ghế có lý do?,no,"Prelabel wa11 gán person seat=S1 trong khi seat map chỉ quan sát S3/S4/S5; cần sửa/đối chiếu OMS cuối.",quangts2531
-4,Age có căn cứ và ca nghi trẻ đã can_review?,no,"Prelabel wa12 và wa15 ghi age=adult/can_review=false cho người trông giống trẻ; cần người gán xác nhận theo guideline và OMS cuối.",quangts2531
-5,Belt khớp bằng chứng nhìn thấy?,no,"Prelabel wa12 và wa19 thiếu thuộc tính belt (E_SCHEMA); wa08 belt/harness của trẻ chưa đủ căn cứ để chốt.",quangts2531
-6,Item đủ cỡ và không phải bộ phận xe?,no,"Prelabel wa19 gán túi xách tại S3 thành person thay vì item; cần sửa class và rà các item trong OMS cuối.",quangts2531
-7,Box ôm phần nhìn thấy và occluded đúng?,no,"Box OMS wa02 kết thúc x=948 trong khi bàn tay còn tới mép ảnh x=960; occluded wa03 cũng cần đối chiếu. Chưa có XML nhóm sau review.",quangts2531
-8,Đã lưu và export XML đủ thuộc tính?,no,"Chưa có exports/before hoặc exports/after cho OMS 20 ảnh và pose 8 ảnh; chưa thể chạy strip-metadata/verify-submission.",quangts2531
+1,Mọi person kể cả trẻ đã có box?,no,"Noisy prelabel thiếu person ở wa11/wa13/wa17/wa18/wa20; Mạnh thêm wa11 S5, wa13 S3, wa17 S3 trong lượt độc lập, nhưng wa18/wa20 và OMS nhóm cuối chưa xác nhận.",quangts2531
+2,Mọi child_seat kể cả ghế trống đã có box?,no,OMS Khôi wa05 chưa có box cho child_seat trống S3 nhìn thấy trong ảnh; chưa có XML nhóm cuối để xác nhận đủ 20 ảnh.,quangts2531
+3,Seat đúng seat map và trùng ghế có lý do?,no,Noisy prelabel wa11 gán seat=S1 ngoài seat map; OMS độc lập Mạnh sửa thành person S3/S5 khớp ảnh. Chưa có OMS nhóm cuối để xác nhận đã ghép.,quangts2531
+4,Age có căn cứ và ca nghi trẻ đã can_review?,no,"Noisy prelabel wa12/wa15 ghi adult/can_review=false; OMS độc lập Mạnh sửa wa15 thành child/can_review=true, wa12 và bản nhóm cuối vẫn cần xác minh.",quangts2531
+5,Belt khớp bằng chứng nhìn thấy?,no,Noisy prelabel wa12/wa19 thiếu belt; wa08 belt/harness chưa đủ căn cứ; Mạnh ghi belt=unknown cho person S5 wa11. Cần annotator xác nhận và OMS nhóm cuối.,quangts2531
+6,Item đủ cỡ và không phải bộ phận xe?,no,Noisy prelabel wa19 gán túi xách S3 thành person; lượt độc lập Mạnh wa13 phân loại túi S5 thành item và box đã được reviewer xác nhận theo ảnh. Chưa có OMS nhóm cuối để xác nhận ghép.,quangts2531
+7,Box ôm phần nhìn thấy và occluded đúng?,no,"OMS wa02 box cụt bàn tay; cờ occluded wa03 cần sửa. So sánh độc lập còn lệch occluded adult wa08 S5 và trạng thái pose wa08 IDs 1/2/7/12, wa08 IDs 6/7/12/13, wa13 ID12, wa20 ID13; đã ghi từng ID trong review log, chưa ghép vào XML nhóm.",quangts2531
+8,Đã lưu và export XML đủ thuộc tính?,no,Chưa có exports/before hoặc exports/after cho OMS 20 ảnh và pose 8 ảnh; chưa thể chạy strip-metadata/verify-submission.,quangts2531

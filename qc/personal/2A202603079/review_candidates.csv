@@ -1,0 +1,11 @@
+﻿image,issue,status,reason,reviewer
+d22_wa08.jpg,"R_PENDING: box CVAT 6068, S3",open,Đã bật can_review=true theo guideline cho box trẻ; chờ reviewer xác nhận nhãn tuổi và bằng chứng dây an toàn.,
+d22_wa13.jpg,"R_PENDING: box CVAT 6073, S3",open,Đã bật can_review=true theo guideline cho box trẻ; chờ reviewer xác nhận nhãn tuổi và bằng chứng dây an toàn.,
+d22_wa15.jpg,"R_PENDING: box CVAT 6077, S5",open,Đã bật can_review=true theo guideline cho box trẻ; chờ reviewer xác nhận nhãn tuổi và bằng chứng dây an toàn.,
+d22_wa17.jpg,"R_PENDING: box CVAT 6079, S3",open,Đã bật can_review=true theo guideline cho box trẻ; chờ reviewer xác nhận nhãn tuổi và bằng chứng dây an toàn.,
+d22_wa11.jpg,"Kiểm bằng chứng belt: box CVAT 6071, S5",open,"Bản độc lập chọn belt=unknown vì người cúi sang cửa phải, không thấy đủ vùng ngực; đây là ghi chú quan sát cần review, không phải lỗi checker đã xác nhận.",
+d22_wa17.jpg,"Kiểm ghế trẻ trống: box CVAT 6080, S5",open,Ghế trẻ trống vẫn có box child_seat; đối chiếu đủ đối tượng và biên box với ảnh.,
+d22_wa08.jpg,"Kiểm pose: skeleton CVAT 6081, S3",open,"Các điểm 1,3,5,7,12 là occluded; đầu cúi và tay che một số mốc. Kiểm tọa độ suy được và cờ che khuất.",
+d22_wa08.jpg,"Kiểm pose: skeleton CVAT 6082, S5",open,"Điểm 14-17 là outside; điểm 4,12,13 là occluded. Kiểm đầu gối/cổ chân ngoài vùng quan sát và hông/tai khuất.",
+d22_wa13.jpg,"Kiểm pose: skeleton CVAT 6083, S3",open,"Điểm 5,12 là occluded; hai cổ chân vẫn trong ảnh. Kiểm tai khuất, hông bị tay che và tọa độ cổ chân.",
+d22_wa20.jpg,"Kiểm pose: skeleton CVAT 6084, S5",open,"Điểm 4,13 là occluded. Kiểm tai khuất, hông bị tay che và seat khớp box OMS của bản chính sau khi cả hai lượt đã export.",
