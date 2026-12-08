@@ -4,3 +4,8 @@ d22_wa03.jpg,Kiểm scope pose của người bên trái,fixed,Lê Tuấn Khôi 
 d22_wa01.jpg,Kiểm skeleton nháp và trạng thái từng điểm,fixed,Lê Tuấn Khôi cho biết đã kiểm và sửa pose,Lê Tuấn Khôi
 d22_wa03.jpg,Kiểm skeleton nháp người ghế S5,fixed,Lê Tuấn Khôi cho biết đã kiểm và sửa pose,Lê Tuấn Khôi
 d22_wa04.jpg,Kiểm skeleton nháp trẻ ghế S3,fixed,Lê Tuấn Khôi cho biết đã kiểm và sửa pose,Lê Tuấn Khôi
+d22_wa08.jpg,Trẻ ngồi ghế trẻ S3 cần bật can_review và xác nhận belt,open,Đã bật can_review=true và gán belt=not_fastened theo ảnh để reviewer đối chiếu,Nguyễn Trường Giang
+d22_wa09.jpg,Vùng tối S3 có nôi trống và người S5 nghiêng sát mép phải,open,Tăng sáng xác nhận child_seat trống ở S3; pose S5 còn 6 điểm visible gồm tai ID 5 đạt IN_SCOPE chờ reviewer đối chiếu,Nguyễn Trường Giang
+d22_wa10.jpg,Vùng tối S5 có balo tối màu,confirmed,Tăng sáng xác nhận item balo trên S5 ngoài thùng carton trên S3,Nguyễn Trường Giang
+d22_wa13.jpg,Đối chiếu seat pose S3 với box OMS của viewer1102,open,Prelabel work_noisy.xml thiếu box person trẻ sơ sinh ở S3; đã gán pose S3 để viewer1102 bổ sung box person khớp ghế,Nguyễn Trường Giang
+d22_wa20.jpg,Đối chiếu seat pose S5 với box OMS của viewer1102,open,Prelabel work_noisy.xml thiếu box person trẻ em ở S5; đã gán pose S5 để viewer1102 bổ sung box person khớp ghế,Nguyễn Trường Giang
