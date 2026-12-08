@@ -2,16 +2,16 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm
-- Level và ca
-- Mã gói đề
-- URL fork
+- Tên nhóm: T012
+- Level và ca: L2A, ca sáng
+- Mã gói đề: class-a
+- URL fork: https://github.com/rifujin123/K5-L2A-DAY22-T012-OMS
 
 ## Thành viên
 
 | STT | Họ tên | MSSV | Vai trò và phần việc |
 |---:|---|---|---|
-| 1 | | | |
+| 1 | Lê Tuấn Khôi (GitHub: rifujin123) | 2A202603024 | Gán OMS w01–w05; pose w01, w03, w04, w05. |
 | 2 | | | |
 | 3 | | | |
 | 4 | | | |

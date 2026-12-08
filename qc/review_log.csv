@@ -1,0 +1,6 @@
+image,issue,status,reason,reviewer
+d22_wa05.jpg,Vùng tối phía trái cần xác nhận có ghế trẻ hoặc người không,open,Người phụ trách nhận định không có đối tượng nhưng hình rất tối cần reviewer xác minh,quangts2531
+d22_wa03.jpg,Kiểm scope pose của người bên trái,open,Không thấy rõ mốc đầu cần đối chiếu guideline và ảnh,quangts2531
+d22_wa01.jpg,Kiểm skeleton nháp và trạng thái từng điểm,open,Tọa độ gán ban đầu cần kiểm trực tiếp trong CVAT,quangts2531
+d22_wa03.jpg,Kiểm skeleton nháp người ghế S5,open,Mắt và tai đang outside cần xem lại cùng vị trí các điểm khác,quangts2531
+d22_wa04.jpg,Kiểm skeleton nháp trẻ ghế S3,open,Ảnh tối và tọa độ ban đầu cần kiểm trực tiếp,quangts2531

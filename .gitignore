@@ -11,5 +11,6 @@ data/raw/
 /data/prelabels/
 work/
 reports/
+/scripts/create_personal_tasks.py
 *.zip
 .DS_Store
