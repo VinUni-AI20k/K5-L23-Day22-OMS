@@ -1,0 +1,6 @@
+image,issue,status,reason,reviewer
+d22_wa05.jpg,Vùng tối phía trái cần xác nhận có ghế trẻ hoặc người không,ignored,Lê Tuấn Khôi xác nhận không có đối tượng cần gán,Lê Tuấn Khôi
+d22_wa03.jpg,Kiểm scope pose của người bên trái,fixed,Lê Tuấn Khôi đã gán skeleton người ghế S3,Lê Tuấn Khôi
+d22_wa01.jpg,Kiểm skeleton nháp và trạng thái từng điểm,fixed,Lê Tuấn Khôi cho biết đã kiểm và sửa pose,Lê Tuấn Khôi
+d22_wa03.jpg,Kiểm skeleton nháp người ghế S5,fixed,Lê Tuấn Khôi cho biết đã kiểm và sửa pose,Lê Tuấn Khôi
+d22_wa04.jpg,Kiểm skeleton nháp trẻ ghế S3,fixed,Lê Tuấn Khôi cho biết đã kiểm và sửa pose,Lê Tuấn Khôi
