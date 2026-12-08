@@ -11,5 +11,4 @@ data/raw/
 /data/prelabels/
 work/
 reports/
-*.zip
 .DS_Store
