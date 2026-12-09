@@ -88,7 +88,7 @@ Commit `3a5c5b5` bổ sung OMS/pose after nhóm. OMS after có 20 ảnh/40 box; 
 
 - [Phiếu QC](../../qc/qc_form.csv) có đủ 8 mục, bằng chứng và reviewer; 7 câu trả lời `yes`, Mục 5 về belt trả lời `no` do mismatch wa11 và các belt/harness chưa đủ căn cứ.
 - [Review log](../../qc/review_log.csv) có 44 dòng dữ liệu: 7 open, 6 fixed, 29 confirmed và 2 ignored. Các mục open cụ thể là belt/harness wa13/wa15/wa17/wa18/wa19/wa20 và tích hợp quyết định belt wa11 vào OMS after.
-- Báo cáo nhóm hiện ghi **Hold**. Bốn XML before/after đã có và được checker/compare/verify; wa05 đã confirmed theo Khôi.
+- Báo cáo nhóm hiện ghi **Hold**. Bốn XML before/after đã có và được checker/compare/verify; Reviewer đã xác nhận wa05.
 - Repo không có gold class-a do Coach cung cấp. Vì vậy tôi không tính hoặc ghi `n_bad`, `n`, accuracy hay tỷ lệ lỗi gold.
 
 ## Lịch sử và bằng chứng
