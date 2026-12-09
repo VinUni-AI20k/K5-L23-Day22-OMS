@@ -47,6 +47,12 @@ Vai trò **Gán ảnh trống B** theo bảng phân công tại [README.md](../.
 ### Ghi nhận công cụ hỗ trợ (theo `RULES.md`)
 - Sử dụng trợ lý AI và script Python cục bộ (`Pillow`/`NumPy`) để tăng sáng vùng tối, phủ lưới tọa độ và vẽ kiểm chứng trực quan box/skeleton trước khi nạp lên CVAT local; mọi tọa độ, thuộc tính `seat`/`age`/`belt`/`can_review` và trạng thái khớp `visible`/`occluded`/`outside` đều đã được kiểm đối chiếu trực tiếp trên ảnh gốc và trên giao diện CVAT.
 
+### Kết quả kiểm chéo của Reviewer
+- **wa08:** ảnh xác nhận trẻ S3 và `can_review=true`; checker báo `R_PENDING` dự kiến. Belt/harness của trẻ chưa đủ căn cứ để Reviewer chốt, cần người gán đối chiếu lại ảnh; mục đang open.
+- **wa09:** ảnh xác nhận child_seat trống S3 và person S5; pose S5 có 6 điểm visible cùng mốc đầu ID 5, đạt IN_SCOPE. Nhận định này đã ghi confirmed trong review log.
+- **wa10:** ảnh xác nhận balo S5 là item riêng ngoài thùng carton S3; hai box tách riêng phù hợp. Đã ghi confirmed trong review log.
+- **wa13/wa20:** ảnh xác nhận trẻ sơ sinh ở S3 và trẻ ở S5; hai skeleton đạt IN_SCOPE. Prelabel OMS thiếu person box ở cả hai ảnh; cần `viewer1102` xác nhận bản OMS cuối có person `age=child`, `can_review=true`, lần lượt tại S3/S5. Chưa có XML OMS nhóm cuối nên hai dòng review vẫn open.
+
 ## Bằng chứng
 
 | Ảnh | `image_uid` | Phần gán | Mã annotation (normalize) / CVAT ID | Ghi chú kiểm tra |

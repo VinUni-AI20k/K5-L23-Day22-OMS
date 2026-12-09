@@ -5,7 +5,7 @@
 - GitHub: `Payjack123`
 - Nhóm: T012 — L2A — ca sáng (`class-a`)
 - Ngày ghi nhận: 08/12/2026
-- Trạng thái: đã chuẩn bị bản gán độc lập và hồ sơ bàn giao; chờ reviewer đối chiếu với lượt gán đầu.
+- Trạng thái: đã đối chiếu yêu cầu QC và cập nhật handoff sau phản hồi; chờ reviewer kiểm lại và chốt bản nhóm.
 
 ## Phần việc phụ trách
 
@@ -32,7 +32,7 @@ Các bước đã thực hiện với hỗ trợ của ChatGPT:
 4. Xuất từ CVAT ở định dạng **CVAT for images 1.1**, bỏ khối `<meta>`, đối chiếu XML với các đối tượng đã lưu trên CVAT và chạy checker của repo.
 5. Chuẩn bị hai XML cùng ghi chú và các mục cần reviewer xác nhận trong gói bàn giao nội bộ.
 
-Kết quả checker cho phạm vi cá nhân:
+Kết quả checker cho lượt độc lập ban đầu:
 
 | Bản gán | Số ảnh | Box | Skeleton | ERROR | REVIEW |
 |---|---:|---:|---:|---:|---:|
@@ -41,9 +41,9 @@ Kết quả checker cho phạm vi cá nhân:
 
 Bốn mục `R_PENDING` của OMS tương ứng bốn box trẻ đã bật `can_review=true` theo guideline. Bản Pose có 52 điểm `visible`, 12 điểm `occluded` và 4 điểm `outside`; cả bốn skeleton thỏa điều kiện scope của checker. Kết quả trên xác nhận định dạng và các quy tắc máy kiểm được, chưa xác nhận độ chính xác nhãn so với gold.
 
-Các ca cần giải thích khi bàn giao:
+Các ca được ghi nhận trong lượt độc lập ban đầu, giữ để đối chiếu:
 
-| Ảnh và annotation CVAT | Quyết định trong bản độc lập | Nội dung cần reviewer đối chiếu |
+| Ảnh và annotation CVAT | Quyết định trong bản độc lập ban đầu | Nội dung cần reviewer đối chiếu |
 |---|---|---|
 | `wa08`, box 6068, S3 | `age=child`, `can_review=true` | Xác nhận tuổi và bằng chứng dây an toàn |
 | `wa08`, skeleton 6081, S3 | Các điểm 1, 3, 5, 7, 12 là `occluded` | Đầu cúi và tay che một số mốc; kiểm vị trí suy được và cờ che khuất |
@@ -55,25 +55,34 @@ Các ca cần giải thích khi bàn giao:
 | `wa17`, box 6079 và 6080 | Trẻ S3 bật `can_review`; ghế trẻ trống S5 vẫn có box | Kiểm đủ đối tượng và biên box ghế trống |
 | `wa20`, skeleton 6084, S5 | Điểm 4, 13 là `occluded`; các điểm đầu gối/cổ chân trong ảnh | Kiểm tai khuất, hông bị tay che và seat khớp box OMS của bản chính |
 
-**Đối chiếu hai lượt:** chưa thực hiện trong hồ sơ này. Reviewer cần nhận cả hai bản đã export, xác nhận các bất đồng, điền review log và chốt nhãn vào bản `after` của nhóm. Những dòng trên là ghi chú của bản độc lập, chưa phải bất đồng đã xác nhận với người gán đầu. Chưa có quyết định Release/Hold/Rework cho hồ sơ nhóm.
+**Phản hồi QC ngày 08/12/2026:** đã đọc review log/báo cáo QC tại commit `1effb29`, so sánh XML đã export của Giang/Bùi, xem lại JPEG gốc và cập nhật trực tiếp job Pose 40 với hỗ trợ ChatGPT. Lượt ban đầu được tạo độc lập; việc xem nhãn lượt đầu chỉ diễn ra sau khi các bên đã export.
+
+- **wa11 S5:** giữ belt=unknown cho box 6071 vì không thấy đủ vùng ngực phía trước/đường dây. QC đã có dòng confirmed cho lựa chọn này; việc chốt giữa hai handoff khi ghép nhóm vẫn do reviewer thực hiện.
+- **wa08 S3:** ID 2 đổi occluded; ID 12 đổi visible tại (308,422); IDs 1,7 giữ occluded và chỉnh tọa độ. Tinh chỉnh thêm tọa độ khuất của IDs 3,5.
+- **wa08 S5:** đưa vai IDs 6/7 tới (796,316)/(602,320), visible; hông IDs 12/13 tới (734,488)/(645,492), visible. Giữ IDs 14–17 outside.
+- **wa13 S3 ID 12** và **wa20 S5 ID 13:** giữ occluded do bàn tay/vùng phủ che tâm khớp, kèm lý do để QC kiểm lại.
+
+Handoff sau phản hồi nằm trong `exports/personal/2A202603079/after/`. Box/skeleton giữ nguyên số lượng; Pose hiện có **54 visible, 10 occluded, 4 outside**, đủ 68 ID và bốn skeleton IN_SCOPE. Checker vẫn ghi OMS **0 ERROR/4 REVIEW**, Pose **0 ERROR/0 REVIEW**. Các ID đối tượng CVAT được giữ nguyên.
+
+Xem [phản hồi QC](../../qc/personal/2A202603079/after/qc_response.md) để đọc từng ID và bảng trước/sau. Bốn trạng thái còn khác lượt đầu mà phía Mạnh đề xuất giữ occluded là wa08 S3 IDs 1,7; wa13 S3 ID 12; wa20 S5 ID 13. Reviewer cần duyệt các đề xuất, ghép XML nhóm và cập nhật log; phản hồi này không tự đóng các dòng QC hoặc thay đổi Hold của nhóm.
 
 ## Bằng chứng
 
 - [Task OMS 36](http://localhost:8080/tasks/36), [job OMS 39](http://localhost:8080/tasks/36/jobs/39).
 - [Task Pose 37](http://localhost:8080/tasks/37), [job Pose 40](http://localhost:8080/tasks/37/jobs/40).
-- Hai XML độc lập trong repo: [OMS](../../exports/personal/2A202603079/oms.xml) và [Pose](../../exports/personal/2A202603079/pose.xml). Đây là phạm vi cá nhân để đối chiếu; bản chính của nhóm cần đủ 20 ảnh OMS và 8 ảnh Pose.
-- Kết quả checker: [tóm tắt OMS](../../qc/personal/2A202603079/oms_summary.json), [các mục OMS](../../qc/personal/2A202603079/oms_issues.csv), [tóm tắt Pose](../../qc/personal/2A202603079/pose_summary.json), [các mục Pose](../../qc/personal/2A202603079/pose_issues.csv).
-- Ghi chú có ID annotation và trạng thái từng điểm: [OMS](../../qc/personal/2A202603079/oms_provenance.json), [Pose](../../qc/personal/2A202603079/pose_provenance.json).
-- [Các mục đề xuất review](../../qc/personal/2A202603079/review_candidates.csv) đang để mở và chờ người kiểm xác nhận; chưa phải review log đã chốt của nhóm.
-- [Đối chiếu với CVAT](../../qc/personal/2A202603079/verification.json) ghi nhận hai bản export khớp nhãn đang lưu khi chuẩn bị hồ sơ. Gói nội bộ `Payjack123_handoff.zip` có cùng hai XML, các bằng chứng trên và `manifest.json` chứa SHA-256 của từng tệp.
+- XML ban đầu: [OMS](../../exports/personal/2A202603079/oms.xml), [Pose](../../exports/personal/2A202603079/pose.xml). Bản bàn giao hiện tại: [OMS after](../../exports/personal/2A202603079/after/oms.xml), [Pose after](../../exports/personal/2A202603079/after/pose.xml). Bản chính nhóm vẫn cần 20 ảnh OMS/8 ảnh Pose.
+- Checker sau phản hồi: [OMS summary](../../qc/personal/2A202603079/after/oms_summary.json), [OMS issues](../../qc/personal/2A202603079/after/oms_issues.csv), [Pose summary](../../qc/personal/2A202603079/after/pose_summary.json), [Pose issues](../../qc/personal/2A202603079/after/pose_issues.csv).
+- Ghi chú sau phản hồi có ID và trạng thái từng điểm: [OMS](../../qc/personal/2A202603079/after/oms_provenance.json), [Pose](../../qc/personal/2A202603079/after/pose_provenance.json).
+- [Các mục đề xuất review ban đầu](../../qc/personal/2A202603079/review_candidates.csv) được giữ làm lịch sử. Xem [phản hồi hiện tại](../../qc/personal/2A202603079/after/qc_response.md), [quyết định từng ID](../../qc/personal/2A202603079/after/followup_decisions.json); review log nhóm do reviewer cập nhật sau duyệt.
+- [Đối chiếu sau sửa với CVAT](../../qc/personal/2A202603079/after/verification.json) ghi nhận XML khớp nhãn đang lưu. Gói Payjack123_handoff.zip dùng bản sau phản hồi, kèm XML ban đầu, bằng chứng và manifest.json chứa SHA-256.
 
 Lệnh chạy lại từ gốc repo trong môi trường Python của bài lab:
 
 ```text
-python -m oms_lab normalize --input exports/personal/2A202603079/oms.xml --manifest qc/pack_manifest.jsonl --out work/independent/Payjack123/oms_normalized
-python -m oms_lab check --input work/independent/Payjack123/oms_normalized --out reports/independent/Payjack123/oms --config config/lab.yaml --fail-on-confirmed-errors
-python -m oms_lab normalize --input exports/personal/2A202603079/pose.xml --manifest qc/pack_manifest.jsonl --out work/independent/Payjack123/pose_normalized
-python -m oms_lab check --input work/independent/Payjack123/pose_normalized --out reports/independent/Payjack123/pose --config config/lab.yaml --fail-on-confirmed-errors
+python -m oms_lab normalize --input exports/personal/2A202603079/after/oms.xml --manifest qc/pack_manifest.jsonl --out work/independent/Payjack123/after/oms
+python -m oms_lab check --input work/independent/Payjack123/after/oms --out reports/independent/Payjack123/after/oms --config config/lab.yaml --fail-on-confirmed-errors
+python -m oms_lab normalize --input exports/personal/2A202603079/after/pose.xml --manifest qc/pack_manifest.jsonl --out work/independent/Payjack123/after/pose
+python -m oms_lab check --input work/independent/Payjack123/after/pose --out reports/independent/Payjack123/after/pose --config config/lab.yaml --fail-on-confirmed-errors
 ```
 
 Nguồn tham khảo: [guideline nhãn](../../docs/GUIDELINE.md), [đề bài](../../STUDENT_LAB.md), [hướng dẫn nộp](../../SUBMISSION.md), [quy tắc sử dụng công cụ](../../RULES.md). Dữ liệu SVIRO / DFKI, giấy phép CC BY-NC-SA 4.0 theo [quy định dữ liệu](../../docs/DATA_USAGE.md). ChatGPT được dùng để hỗ trợ gán nhãn, giải thích quyết định và tạo hồ sơ; cần đối chiếu ảnh khi review.
