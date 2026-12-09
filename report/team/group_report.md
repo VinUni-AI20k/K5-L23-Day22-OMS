@@ -1,6 +1,6 @@
 # Báo cáo nhóm Day 22 OMS — trạng thái review
 
-> Bản tạm thời của Reviewer. Đã có roster 5 thành viên và báo cáo cá nhân; hồ sơ chưa thể bàn giao cuối vì còn thiếu XML nhóm before/after và các mục QC đang mở. Kết luận hiện tại: **Hold**.
+> Bản tạm thời. Đã có roster và XML nhóm before/after; các mục QC vẫn cần xử lý. Kết luận hiện tại: **Hold**.
 
 ## Seat map và bộ dữ liệu
 
@@ -10,9 +10,9 @@ JPEG gốc được cài từ pack lớp và khớp manifest/checksum đủ 20 �
 
 ## Before/after và ca khó
 
-Chưa có `exports/before/` hoặc `exports/after/` cho cả nhóm nên chưa thể xác nhận bản sau review. Ngoài XML Khôi/Giang, nhánh hiện có handoff độc lập OMS/pose của Mạnh và OMS wa11–wa20 của Bùi Thị Thường (`viewer1102`), cùng báo cáo cá nhân của cả hai. Reviewer đã chạy checker và kiểm ảnh các nguồn này; kết quả như sau:
+Đã có `exports/before/` và `exports/after/` cho cả nhóm; bản after vừa cập nhật thêm person child ở wa05 và cần Reviewer đối chiếu lại. Ngoài XML Khôi/Giang, nhánh hiện có handoff độc lập OMS/pose của Mạnh và OMS wa11–wa20 của Bùi Thị Thường (`viewer1102`), cùng báo cáo cá nhân của cả hai. Reviewer đã chạy checker và kiểm ảnh các nguồn này; kết quả như sau:
 
-- Khôi, wa01–wa05: PR #8 (merge `ac2d054`) cập nhật OMS wa02 (`xbr=960`), bỏ `occluded` ở person S3/S5 wa03, thêm child_seat S3 wa05; pose đã gỡ skeleton S3 wa03 và sửa keypoint wa01/wa03 S5/wa04. Checker OMS after: 5 ảnh/7 box/0 ERROR/1 REVIEW (`R_PENDING` wa04); pose after: 4 ảnh/3 skeleton/0 ERROR/0 REVIEW. Reviewer kiểm overlay, xác nhận các sửa wa01–wa04; box wa05 vẫn open vì biên ghế trong vùng tối khó xác nhận. XML cá nhân chưa được ghép vào XML nhóm.
+- Khôi, wa01–wa05: PR #8 sửa OMS wa02/wa03 và pose wa01/wa03/wa04; Reviewer xác nhận các sửa wa01–wa04. Sau đó Khôi bổ sung person child S3 wa05, đã có trong OMS after cá nhân và nhóm. Checker cá nhân mới: 5 ảnh/8 box/3 skeleton, 0 ERROR/2 REVIEW. Reviewer cần đối chiếu người mới, biên ghế và scope pose wa05; hiện chưa có skeleton cho người này.
 - Giang: OMS cá nhân có 5 ảnh/9 box/0 ERROR/1 REVIEW (`R_PENDING` wa08); pose có 4 frame/5 skeleton/0 ERROR/0 REVIEW, cả 5 skeleton IN_SCOPE. Ảnh xác nhận child_seat trống và person S5 ở wa09; hai item tách riêng ở wa10. Ảnh wa13 có trẻ sơ sinh trong child_seat S3, wa20 có trẻ trong child_seat S5; noisy prelabel OMS thiếu person ở cả hai nên OMS cuối phải có person cùng seat với pose.
 - Checker riêng prelabel wa11–wa20: 10 ảnh, 19 box, 3 ERROR và 1 REVIEW. Lỗi gồm seat S1 không hợp lệ ở wa11, thiếu thuộc tính belt ở wa12 và wa19, cùng box person trùng ở wa14.
 - OMS độc lập Mạnh: bản after sau phản hồi QC ở commit `201a370` có 5 ảnh/14 box/0 ERROR/4 REVIEW (`R_PENDING` wa08, wa13, wa15, wa17); pose có 3 ảnh/4 skeleton/0 ERROR/0 REVIEW. Reviewer đã kiểm lại after: giữ belt=unknown cho wa11 S5, xác nhận `occluded=0` của adult S5 wa08, chấp nhận pose adult S5 wa08 IDs 6/7/12/13 và pose hông wa13 S3 ID12, wa20 S5 ID13. Ở trẻ S3 wa08, IDs 7/12 được chấp nhận; IDs 1/2 còn open vì vùng mặt mờ. Chưa có XML nhóm để xác nhận các quyết định đã ghép.
@@ -27,13 +27,13 @@ Theo `docs/DECISIONS.md`, ảnh là ảnh render SVIRO, không phải trẻ th�
 
 ## QC và quyết định bàn giao
 
-`qc/review_log.csv` có 38 mục: 19 open, 6 fixed, 11 confirmed và 2 ignored (33 dòng Reviewer và 5 ghi nhận handoff của Giang). Trạng thái áp dụng cho từng nhận định; không có nghĩa XML nhóm đã đạt. `qc/qc_form.csv` có đủ 8 câu và bằng chứng; cả 8 câu trả lời vẫn là `no` vì chưa có XML nhóm cuối. Cần cập nhật lại sau khi ghép và review bản cuối.
+`qc/review_log.csv` có 39 mục: 20 open, 6 fixed, 11 confirmed và 2 ignored. Trạng thái áp dụng cho từng nhận định; không có nghĩa XML nhóm đã đạt. `qc/qc_form.csv` có đủ 8 câu và bằng chứng; cả 8 câu trả lời vẫn là `no` từ lượt kiểm trước và cần Reviewer cập nhật sau khi review XML nhóm hiện tại.
 
-Đề xuất hiện tại là **Hold**. `TEAM.md` có 5 thành viên và báo cáo cá nhân tương ứng, nhưng chưa có XML nhóm before/after hoặc kết quả gold của Coach. Vì vậy chưa thể tính tỷ lệ lỗi gold hoặc đề xuất Release/Rework theo điểm. Reviewer: `quangts2531`.
+Đề xuất hiện tại là **Hold**. `TEAM.md` có 5 thành viên và báo cáo cá nhân tương ứng; XML nhóm đã có nhưng cần review bản cập nhật và chưa có kết quả gold của Coach. Vì vậy chưa thể tính tỷ lệ lỗi gold hoặc đề xuất Release/Rework theo điểm. Reviewer: `quangts2531`.
 
 ## Phân công và lệnh chạy lại
 
-`TEAM.md` hiện ghi Khôi, Giang, Mạnh (MSSV 2A202603079), Bùi Thị Thường (MSSV 2A202603136, GitHub `viewer1102`) và Nguyễn Việt Quang (MSSV 2A202603056, GitHub `quangts2531`), tổng cộng 5 thành viên; báo cáo cá nhân của cả năm đã có. Phân công và handoff Bùi wa11–wa20 đã được ghi nhận; vẫn thiếu XML OMS/pose nhóm before/after để chốt kết quả chung.
+`TEAM.md` hiện ghi Khôi, Giang, Mạnh (MSSV 2A202603079), Bùi Thị Thường (MSSV 2A202603136, GitHub `viewer1102`) và Nguyễn Việt Quang (MSSV 2A202603056, GitHub `quangts2531`), tổng cộng 5 thành viên; báo cáo cá nhân của cả năm đã có. XML nhóm before/after đã có và cần kiểm lại sau cập nhật wa05.
 
 Khi nhận đủ XML nhóm, chạy từ thư mục gốc repo:
 
@@ -47,4 +47,4 @@ python -m oms_lab strip-metadata
 python -m oms_lab verify-submission
 ```
 
-`verify-submission` đã được gọi nhưng dừng ở thiếu `exports/after/oms.xml`; vì chưa có XML nhóm nên `strip-metadata` chưa chạy. Bộ kiểm riêng của repo xác nhận CSV QC và review log đúng schema. Không chạy metrics khi chưa được Coach cung cấp gold riêng.
+XML nhóm đã có để chạy lại các lệnh trên. Bộ kiểm riêng của repo xác nhận CSV QC và review log đúng schema; cần đối chiếu lại bằng chứng và pose bằng mắt. Không chạy metrics khi chưa được Coach cung cấp gold riêng.
