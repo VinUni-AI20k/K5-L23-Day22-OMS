@@ -5,7 +5,7 @@
 - GitHub: `Payjack123`
 - Nhóm: T012 — L2A — ca sáng (`class-a`)
 - Ngày ghi nhận: 08/12/2026
-- Trạng thái: đã đối chiếu yêu cầu QC và cập nhật handoff sau phản hồi; chờ reviewer kiểm lại và chốt bản nhóm.
+- Trạng thái: handoff after đã cập nhật; Reviewer đã kiểm một phần quyết định pose và belt. XML nhóm chưa được ghép/chốt.
 
 ## Phần việc phụ trách
 
@@ -64,7 +64,7 @@ Các ca được ghi nhận trong lượt độc lập ban đầu, giữ để �
 
 Handoff sau phản hồi nằm trong `exports/personal/2A202603079/after/`. Box/skeleton giữ nguyên số lượng; Pose hiện có **54 visible, 10 occluded, 4 outside**, đủ 68 ID và bốn skeleton IN_SCOPE. Checker vẫn ghi OMS **0 ERROR/4 REVIEW**, Pose **0 ERROR/0 REVIEW**. Các ID đối tượng CVAT được giữ nguyên.
 
-Xem [phản hồi QC](../../qc/personal/2A202603079/after/qc_response.md) để đọc từng ID và bảng trước/sau. Bốn trạng thái còn khác lượt đầu mà phía Mạnh đề xuất giữ occluded là wa08 S3 IDs 1,7; wa13 S3 ID 12; wa20 S5 ID 13. Reviewer cần duyệt các đề xuất, ghép XML nhóm và cập nhật log; phản hồi này không tự đóng các dòng QC hoặc thay đổi Hold của nhóm.
+Xem [phản hồi QC](../../qc/personal/2A202603079/after/qc_response.md) để đọc từng ID và bảng trước/sau. Ngày 09/12/2026, Reviewer đã xem lại overlay: chấp nhận `occluded=0` cho adult S5 wa08; chấp nhận pose wa08 S5 IDs 6/7/12/13, wa08 child S3 IDs 7/12, wa13 S3 ID12 và wa20 S5 ID13 theo trạng thái/tọa độ trong after. Riêng wa08 child S3 IDs 1/2 vẫn open vì vùng mặt không đủ rõ. Các quyết định đã được ghi vào [review log nhóm](../../qc/review_log.csv); XML nhóm vẫn cần được ghép và kiểm, nên trạng thái Hold chưa đổi.
 
 ## Bằng chứng
 

@@ -1,6 +1,6 @@
 # Báo cáo nhóm Day 22 OMS — trạng thái review
 
-> Bản tạm thời của Reviewer. Chưa đủ tệp và thành viên để xem đây là hồ sơ bàn giao cuối. Kết luận hiện tại: **Hold**.
+> Bản tạm thời của Reviewer. Đã có roster 5 thành viên và báo cáo cá nhân; hồ sơ chưa thể bàn giao cuối vì còn thiếu XML nhóm before/after và các mục QC đang mở. Kết luận hiện tại: **Hold**.
 
 ## Seat map và bộ dữ liệu
 
@@ -12,13 +12,13 @@ JPEG gốc được cài từ pack lớp và khớp manifest/checksum đủ 20 �
 
 Chưa có `exports/before/` hoặc `exports/after/` cho cả nhóm nên chưa thể xác nhận bản sau review. Ngoài XML Khôi/Giang, nhánh hiện có handoff độc lập OMS/pose của Mạnh và OMS wa11–wa20 của Bùi Thị Thường (`viewer1102`), cùng báo cáo cá nhân của cả hai. Reviewer đã chạy checker và kiểm ảnh các nguồn này; kết quả như sau:
 
-- Khôi, wa01–wa05: OMS before 5 ảnh/6 box, after 5 ảnh/7 box; cả hai 0 ERROR/1 REVIEW (`R_PENDING` wa04). Bản after có box nháp child_seat S3 wa05, cần QC xác nhận biên/seat. Pose before có 4 frame/3 skeleton, after có 4 frame/4 skeleton, đều 0 ERROR/0 REVIEW; thêm skeleton wa03 S3 nhưng `OUT_OF_SCOPE` vì cả ID 1–5 outside. Đã yêu cầu gỡ skeleton này, sửa tai wa01/wa04 và mắt/tai wa03 S5, xem lại `occluded` wa03 và mở rộng box wa02 tới phần tay ở mép ảnh.
+- Khôi, wa01–wa05: PR #8 (merge `ac2d054`) cập nhật OMS wa02 (`xbr=960`), bỏ `occluded` ở person S3/S5 wa03, thêm child_seat S3 wa05; pose đã gỡ skeleton S3 wa03 và sửa keypoint wa01/wa03 S5/wa04. Checker OMS after: 5 ảnh/7 box/0 ERROR/1 REVIEW (`R_PENDING` wa04); pose after: 4 ảnh/3 skeleton/0 ERROR/0 REVIEW. Reviewer kiểm overlay, xác nhận các sửa wa01–wa04; box wa05 vẫn open vì biên ghế trong vùng tối khó xác nhận. XML cá nhân chưa được ghép vào XML nhóm.
 - Giang: OMS cá nhân có 5 ảnh/9 box/0 ERROR/1 REVIEW (`R_PENDING` wa08); pose có 4 frame/5 skeleton/0 ERROR/0 REVIEW, cả 5 skeleton IN_SCOPE. Ảnh xác nhận child_seat trống và person S5 ở wa09; hai item tách riêng ở wa10. Ảnh wa13 có trẻ sơ sinh trong child_seat S3, wa20 có trẻ trong child_seat S5; noisy prelabel OMS thiếu person ở cả hai nên OMS cuối phải có person cùng seat với pose.
 - Checker riêng prelabel wa11–wa20: 10 ảnh, 19 box, 3 ERROR và 1 REVIEW. Lỗi gồm seat S1 không hợp lệ ở wa11, thiếu thuộc tính belt ở wa12 và wa19, cùng box person trùng ở wa14.
-- OMS độc lập Mạnh: 5 ảnh/14 box/0 ERROR/4 REVIEW (`R_PENDING` wa08, wa13, wa15, wa17); pose: 3 ảnh/4 skeleton/0 ERROR/0 REVIEW. Reviewer kiểm ảnh xác nhận Mạnh sửa wa11 thành person S3/S5 (S5 belt=unknown), thêm person child wa13 S3 và wa17 S3, đồng thời chuyển wa15 sang child/can_review=true và thêm child_seat S5. Đây là nội dung trong lượt độc lập; chưa có OMS lượt đầu cho wa11/13/15/17 để so sánh, cũng chưa có XML nhóm cuối để xác nhận đã ghép.
-- OMS Bùi (`viewer1102`): 10 ảnh/24 box/0 ERROR/6 REVIEW (`R_PENDING` wa12/13/15/17/18/20). So trực tiếp với Mạnh ở wa11/13/15/17: box wa13/15/17 có thuộc tính trùng; wa11 S5 khác belt (`not_fastened` ở Bùi, `unknown` ở Mạnh). Wa12 có person adult S3 với `can_review=true`, cần Bùi xác nhận. Handoff Bùi có person cùng seat với pose ở wa13 S3/wa20 S5; chưa có XML nhóm cuối để xác nhận ghép.
-- So sánh OMS trực tiếp ở wa08: person child S3 và adult S5 có box gần trùng giữa Giang/Mạnh; cờ `occluded` của adult S5 khác nhau (1/0), reviewer nghiêng về 0. `R_PENDING` cho trẻ là cảnh báo dự kiến do `can_review=true`; belt/harness chưa đủ căn cứ chốt.
-- Pose độc lập được so sánh trực tiếp với Giang tại wa08/13/20. Bất đồng về trạng thái/điểm wa08 S3 IDs 1,2,7,12; wa08 S5 IDs 6,7,12,13; wa13 S3 ID 12; wa20 S5 ID 13 đã ghi riêng trong log, cần người gán chốt trước khi ghép.
+- OMS độc lập Mạnh: bản after sau phản hồi QC ở commit `201a370` có 5 ảnh/14 box/0 ERROR/4 REVIEW (`R_PENDING` wa08, wa13, wa15, wa17); pose có 3 ảnh/4 skeleton/0 ERROR/0 REVIEW. Reviewer đã kiểm lại after: giữ belt=unknown cho wa11 S5, xác nhận `occluded=0` của adult S5 wa08, chấp nhận pose adult S5 wa08 IDs 6/7/12/13 và pose hông wa13 S3 ID12, wa20 S5 ID13. Ở trẻ S3 wa08, IDs 7/12 được chấp nhận; IDs 1/2 còn open vì vùng mặt mờ. Chưa có XML nhóm để xác nhận các quyết định đã ghép.
+- OMS Bùi (`viewer1102`): 10 ảnh/24 box/0 ERROR/6 REVIEW (`R_PENDING` wa12/13/15/17/18/20). So trực tiếp với Mạnh ở wa11/13/15/17: box wa13/15/17 có thuộc tính trùng; wa11 S5 khác belt (`not_fastened` ở Bùi, `unknown` ở Mạnh). Đã chốt `can_review=false` ở wa11 và `can_review=true` cho person adult S3 wa12; `R_PENDING` wa12 vẫn được ghi nhận theo quyết định này. Handoff Bùi có person cùng seat với pose ở wa13 S3/wa20 S5; chưa có XML nhóm cuối để xác nhận ghép.
+- So sánh OMS trực tiếp ở wa08: person child S3 và adult S5 có box gần trùng giữa Giang/Mạnh; reviewer xác nhận cờ `occluded=0` của Mạnh cho adult S5. `R_PENDING` cho trẻ là cảnh báo dự kiến do `can_review=true`; belt/harness chưa đủ căn cứ chốt.
+- Pose after độc lập của Mạnh đã được review theo overlay: xác nhận đề xuất wa08 S5 IDs 6/7/12/13, wa13 S3 ID12 và wa20 S5 ID13; wa08 S3 IDs 7/12 cũng được xác nhận. IDs 1/2 ở mặt trẻ wa08 vẫn open vì ảnh không đủ rõ. Các quyết định được ghi trong review log nhưng chưa ghép vào XML nhóm.
 - Các lỗi prelabel wa12 (`E_SCHEMA` thiếu belt), wa14 (`R_DUP_SEAT`), wa19 (`E_SCHEMA` thiếu belt/class túi sai) vẫn cần xác nhận trên bản nhóm. Handoff Bùi đã có person ở wa18 S3 và wa20 S5, nhưng chưa có OMS nhóm cuối để xác nhận các sửa đã được ghép. Những mục open ghi bằng chứng và việc cần làm trong `qc/review_log.csv`.
 
 Các kiểm tra cấu trúc không xác nhận độ chính xác tọa độ pose. Các phát hiện chưa được đóng là yêu cầu sửa/đối chiếu, không phải bằng chứng bản cuối đã được sửa.
@@ -27,7 +27,7 @@ Theo `docs/DECISIONS.md`, ảnh là ảnh render SVIRO, không phải trẻ th�
 
 ## QC và quyết định bàn giao
 
-`qc/review_log.csv` có 38 mục: 29 open, 7 confirmed và 2 ignored (33 dòng Reviewer và 5 ghi nhận handoff của Giang). Các trạng thái confirmed/ignored chỉ áp dụng đúng nhận định từng dòng; không có nghĩa XML nhóm đã đạt. `qc/qc_form.csv` có đủ 8 câu và bằng chứng; cả 8 câu trả lời vẫn là `no` vì chưa có XML nhóm cuối. Cần cập nhật lại sau khi sửa và review bản cuối.
+`qc/review_log.csv` có 38 mục: 19 open, 6 fixed, 11 confirmed và 2 ignored (33 dòng Reviewer và 5 ghi nhận handoff của Giang). Trạng thái áp dụng cho từng nhận định; không có nghĩa XML nhóm đã đạt. `qc/qc_form.csv` có đủ 8 câu và bằng chứng; cả 8 câu trả lời vẫn là `no` vì chưa có XML nhóm cuối. Cần cập nhật lại sau khi ghép và review bản cuối.
 
 Đề xuất hiện tại là **Hold**. `TEAM.md` có 5 thành viên và báo cáo cá nhân tương ứng, nhưng chưa có XML nhóm before/after hoặc kết quả gold của Coach. Vì vậy chưa thể tính tỷ lệ lỗi gold hoặc đề xuất Release/Rework theo điểm. Reviewer: `quangts2531`.
 

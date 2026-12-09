@@ -13,3 +13,9 @@
 ## Bằng chứng
 
 - [XML OMS cá nhân](../../exports/personal/viewer1102/oms.xml), commit `5b72013`: 10 ảnh, 24 box, định dạng CVAT for images 1.1, đã bỏ metadata CVAT. Đây là phần bàn giao trước review, không phải XML nộp chung của nhóm.
+
+## Kết luận review bổ sung — 09/12/2026
+
+- Ở `d22_wa11.jpg`, chốt `can_review=false` cho các person trong handoff.
+- Ở `d22_wa12.jpg`, chốt `can_review=true` cho person adult S3. Cảnh báo `R_PENDING` của checker được giữ làm cảnh báo review theo quyết định này.
+- Các giá trị trên đã có trong XML OMS bàn giao; không chỉnh sửa XML theo kết luận này. Việc ghép và kiểm tra trên XML nhóm vẫn đang chờ.
