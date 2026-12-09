@@ -11,14 +11,14 @@
 - Theo phản hồi Quang, đã mở rộng box `wa02`, kiểm và bỏ cờ `occluded` hai người `wa03`, gỡ skeleton S3 ngoài scope và sửa các điểm tai/mắt được nêu. Box `child_seat` S3 `wa05` đã được bổ sung và người phụ trách xác nhận seat.
 - Các vị trí tai bị che là vị trí suy ra. Sau khi Khôi cập nhật PR #8, Reviewer đã kiểm overlay các điểm pose và OMS wa02/wa03; box wa05 vẫn mở để xác nhận rõ hơn biên trong ảnh tối.
 - Khôi xác nhận biên box và seat S3 ở `wa05` không cần sửa; giữ bản OMS after hiện có. Reviewer cần chốt trạng thái QC.
-- Sau đó Khôi bổ sung box `person` child S3 ở `wa05` trong CVAT; box có `belt=unknown` và `can_review=true`. Đã cập nhật OMS after cá nhân và nhóm; Quang cần kiểm nhận định mới và scope pose vì ảnh pose `wa05` chưa có skeleton.
+- Sau đó Khôi bổ sung box `person` child S3 và skeleton ở `wa05` trong CVAT; box có `belt=unknown` và `can_review=true`. XML after cá nhân và nhóm đã được cập nhật. Skeleton có 4 điểm visible và mốc đầu occluded nên `UNCERTAIN_SCOPE`; Quang cần quyết định scope và kiểm tọa độ.
 - Reviewer `quangts2531` đã đối chiếu bản cập nhật với ảnh wa01–wa05 và ghi trạng thái theo từng yêu cầu trong `qc/review_log.csv`. Các thay đổi đã kiểm được đánh dấu `fixed`; wa05 vẫn open.
 
 ## Bằng chứng
 
 - CVAT local: task OMS #55 và pose #56.
 - Bản xuất trước và sau chỉnh sửa lần lượt ở `exports/personal/2A202603024/` và `exports/personal/2A202603024/after/`; đã bỏ metadata CVAT và chưa phải bốn XML nộp của nhóm.
-- Checker cá nhân sau bổ sung: 5 ảnh, 8 box, 3 skeleton, 0 ERROR, 2 REVIEW. Checker không thay cho kiểm tra vị trí bằng ảnh hay xác định scope pose.
+- Checker cá nhân sau bổ sung: 5 ảnh, 8 box, 4 skeleton, 0 ERROR, 3 REVIEW. Checker không thay cho kiểm tra vị trí bằng ảnh hay xác định scope pose.
 
 ## Phản hồi kiểm chéo của Reviewer
 
