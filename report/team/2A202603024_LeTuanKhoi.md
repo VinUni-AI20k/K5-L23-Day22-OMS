@@ -9,6 +9,7 @@
 
 - Đã tạo hai task cá nhân trên CVAT local. Người phụ trách đã review và sửa box OMS trên task #55.
 - Theo phản hồi Quang, đã mở rộng box `wa02`, kiểm và bỏ cờ `occluded` hai người `wa03`, gỡ skeleton S3 ngoài scope và sửa các điểm tai/mắt được nêu. Box `child_seat` S3 `wa05` đã được bổ sung và người phụ trách xác nhận seat.
+- Người phụ trách cho biết đã hoàn thành phần cá nhân và Quang không yêu cầu chỉnh thêm; trạng thái trong review log vẫn cần Reviewer cập nhật theo kết quả kiểm chéo.
 - Các vị trí tai bị che là vị trí suy ra; nhờ Quang kiểm lại tọa độ, biên box `wa05` và xác nhận các thay đổi trong `qc/review_log.csv`.
 - Reviewer `quangts2531` đã kiểm trực tiếp ảnh wa01–wa05 và XML cá nhân. Các phát hiện, yêu cầu sửa và trạng thái hiện tại được ghi trong `qc/review_log.csv`; chưa xác nhận các yêu cầu đã được áp dụng vào bản cập nhật.
 
