@@ -1,6 +1,6 @@
 # Báo cáo cuối cùng của Reviewer — Day 22 OMS (Hold)
 
-> Báo cáo trạng thái hiện tại; chưa xác nhận gói sẵn sàng Release. Đề xuất **Hold**: còn các mục belt/harness, mismatch belt wa11 và cần Reviewer kiểm person/scope pose mới bổ sung ở wa05.
+> Báo cáo trạng thái hiện tại; chưa xác nhận gói sẵn sàng Release. Đề xuất **Hold**: còn các mục belt/harness và mismatch belt wa11.
 
 ## Phạm vi và dữ liệu
 
@@ -19,11 +19,11 @@ Commit `6037185` bổ sung `exports/before/oms.xml` (20 ảnh/39 box) và `expor
 
 OMS after thêm child_seat và person child S3 ở wa05; pose after thêm skeleton cho người này. Các thay đổi khác so với before: person wa02 mở box đến `xbr=960`; person wa03 S3/S5 và adult S5 wa08 chuyển `occluded=0`. Commit `4a6bd3e` của Giang đổi child S3 wa08 ID1 thành `(268,324) occluded`; các ID1/2/7/12 trong pose nhóm hiện theo kết quả review.
 
-Tám skeleton trước đó đã được Reviewer đối chiếu với box cùng ảnh/seat. Skeleton wa05 mới bổ sung cùng seat S3 với box person; còn cần Reviewer xác nhận người, tọa độ và scope. `verify-submission` kiểm tra cấu trúc/schema và liên kết pose-person, không thay cho kiểm tra bằng mắt.
+Tám skeleton trước đó đã được Reviewer đối chiếu với box cùng ảnh/seat. Skeleton wa05 mới bổ sung cùng seat S3 với box person; Quang đã kiểm và quyết định giữ skeleton. `verify-submission` kiểm tra cấu trúc/schema và liên kết pose-person, không thay cho kiểm tra bằng mắt.
 
 ## Các kiểm tra và quyết định theo ảnh
 
-- **wa05:** Reviewer đã chấp nhận biên box child_seat S3 `(0,365)-(384,639)` theo xác nhận của Khôi. Sau lượt review đó Khôi bổ sung person child S3 và skeleton; skeleton có 4 điểm visible và mốc đầu occluded (`UNCERTAIN_SCOPE`). Cần Reviewer kiểm lại nhận định trước đó và quyết định scope.
+- **wa05:** Reviewer đã chấp nhận biên box child_seat S3 `(0,365)-(384,639)` theo xác nhận của Khôi. Sau đó Khôi bổ sung person child S3 và skeleton; skeleton có 4 điểm visible và mốc đầu occluded (`UNCERTAIN_SCOPE`). Quang đã kiểm và quyết định giữ skeleton; checker vẫn báo R_SCOPE.
 - **wa08 child S3 belt:** Giang đối chiếu ghế booster xanh trống ở d22_d03/d22_wa16: mẫu ghế không có harness tích hợp. Trên wa08, dây 3 điểm rủ sau ghế và vùng vai-ngực của trẻ nhìn rõ nhưng không có dây chéo. Reviewer kiểm ảnh/crop theo GUIDELINE và confirmed `belt=not_fastened`, khớp OMS after; `can_review=true` giữ nguyên.
 - **wa08 child S3 pose:** crop xác nhận đầu cúi và tóc che vùng mắt; Giang và Mạnh đồng thuận IDs1/2 là `occluded`. Reviewer confirmed ID1 `(268,324)`, ID2 `(281,312)`, cùng ID7 `occluded` và ID12 `visible`; after pose đã tích hợp. Skeleton vẫn IN_SCOPE.
 - **Handoff after của Giang:** OMS checker 5 ảnh/9 box/0 ERROR/1 REVIEW (`R_PENDING` wa08); pose checker 4 ảnh/5 skeleton/0 ERROR/0 REVIEW, 5/5 IN_SCOPE.
@@ -38,7 +38,7 @@ Checker noisy prelabel wa11–wa20 báo 10 ảnh/19 box, 3 ERROR và 1 REVIEW: w
 
 ## Phiếu QC và review log
 
-`qc/review_log.csv` có 45 dòng dữ liệu: 8 open, 6 fixed, 29 confirmed và 2 ignored. Các mục open gồm belt/harness wa13/wa15/wa17/wa18/wa19/wa20, áp dụng quyết định belt wa11 và kiểm person/scope pose mới ở wa05.
+`qc/review_log.csv` có 45 dòng dữ liệu: 7 open, 6 fixed, 30 confirmed và 2 ignored. Các mục open gồm belt/harness wa13/wa15/wa17/wa18/wa19/wa20 và áp dụng quyết định belt wa11.
 
 `qc/qc_form.csv` có đủ 8 câu và bằng chứng; các câu trả lời của Reviewer được ghi trước khi bổ sung person/pose wa05 và cần được kiểm lại theo bản hiện tại. Mục 5 về belt đang là `no` vì mismatch wa11 và các ca belt/harness chưa đủ căn cứ.
 
@@ -48,9 +48,8 @@ Checker noisy prelabel wa11–wa20 báo 10 ảnh/19 box, 3 ERROR và 1 REVIEW: w
 
 1. Reviewer đã chốt belt S5 wa11 là `unknown`, nhưng giữ nguyên OMS after theo chỉ đạo không thay đổi OMS. Vì vậy mismatch được ghi nhận và QC vẫn Hold; không tự sửa XML trong báo cáo này.
 2. Căn cứ ảnh đủ rõ hoặc adjudication có lý do theo GUIDELINE cho belt/harness wa13/wa15/wa17/wa18/wa19/wa20.
-3. Reviewer kiểm person mới và `UNCERTAIN_SCOPE` của pose wa05 trước khi chốt QC.
-4. Coach cung cấp gold class-a nếu cần tính `n_bad`, `n`, tỷ lệ lỗi hoặc quyết định Release/Rework theo ngưỡng. Repo hiện không có gold class-a nên báo cáo không tự đưa số.
-5. Kiểm tra ảnh nguồn và quyền thành viên bằng phiên CVAT đã xác thực.
+3. Coach cung cấp gold class-a nếu cần tính `n_bad`, `n`, tỷ lệ lỗi hoặc quyết định Release/Rework theo ngưỡng. Repo hiện không có gold class-a nên báo cáo không tự đưa số.
+4. Kiểm tra ảnh nguồn và quyền thành viên bằng phiên CVAT đã xác thực.
 
 ## Thành viên và kết quả kiểm tra
 
