@@ -53,19 +53,30 @@ Vai trò **Gán ảnh trống B** theo bảng phân công tại [README.md](../.
 - **wa10:** ảnh xác nhận balo S5 là item riêng ngoài thùng carton S3; hai box tách riêng phù hợp. Đã ghi confirmed trong review log.
 - **wa13/wa20:** ảnh xác nhận trẻ sơ sinh ở S3 và trẻ ở S5; hai skeleton đạt IN_SCOPE. Handoff OMS Bùi hiện có person `age=child`, `can_review=true` cùng seat S3/S5; Mạnh cũng có person S3 ở wa13. Reviewer đã chấp nhận trạng thái occluded cho wa13 S3 ID12 và wa20 S5 ID13 theo handoff pose after Mạnh. Các nhãn cá nhân đã có; dòng review liên kết vẫn open đến khi ghép và kiểm XML nhóm.
 
+### Phản hồi kiểm chéo QC và cập nhật bản sau review (09/12/2026)
+- **Xác nhận bằng chứng `belt/harness` trên `d22_wa08.jpg`:**
+  - **Trẻ em `S3` (`person`, `age=child`, `can_review=true`):** Đã kiểm tra ảnh gốc phóng to và đối chiếu chính mẫu ghế trẻ em họa tiết xanh kim cương khi **trống** trên `d22_d03.jpg` (`S3`) và `d22_wa16.jpg` (`S5`). Kết quả cho thấy mẫu ghế booster xanh này **không có dây đai harness 5 điểm tích hợp** (khác với mẫu ghế nỉ đỏ-đen có dây harness rủ xuống ở `d22_wa04.jpg` và `d22_wa06.jpg`). Với ghế booster không có harness, dây an toàn áp dụng là dây đỏ 3 điểm của xe; trên `d22_wa08.jpg`, dây đỏ ghế `S3` **rủ thẳng nguyên trạng phía sau ghế** (chốt cài nằm yên ở trụ ghế bên trái `x≈195, y≈315`) và toàn bộ vùng vai–ngực áo sọc dọc của trẻ quan sát rõ không có dây chéo vai–hông lẫn dây đai harness nào. Theo `docs/GUIDELINE.md`, Giang xác nhận giữ **`belt=not_fastened`** (trùng khớp với lượt độc lập của Mạnh `2A202603079`, bản gộp `exports/after/oms.xml`, và nhất quán với các ảnh trẻ ngồi cùng mẫu ghế booster xanh `wa15`/`wa17`/`wa20`).
+  - **Người lớn `S5` (`person`, `age=adult`):** Toàn bộ vùng vai, ngực áo len đỏ và hông quần quan sát rõ, không có dây chéo vai–hông → giữ **`belt=not_fastened`**.
+- **Áp dụng các quyết định adjudication của Reviewer vào bản `after`:**
+  - **OMS `d22_wa08.jpg` adult `S5`:** Đổi `occluded=0` theo quyết định của Reviewer (bị cắt bởi mép khung không phải vật che), khớp với `exports/after/oms.xml`.
+  - **Pose `d22_wa08.jpg` child `S3`:** Áp dụng `ID 7 = occluded (244, 350)` và giữ `ID 12 = visible (308, 422)` theo adjudication Reviewer; đồng thuận với lượt after của Mạnh đặt `ID 1 (mũi) = occluded (268, 324)` cùng `ID 2 (mắt phải ảnh) = occluded (281, 312)` do đầu cúi và tóc mái che mờ vùng mặt trên (còn 12 điểm `visible` + mốc đầu → vẫn đạt `IN_SCOPE`).
+  - **Pose `d22_wa13.jpg` child `S3` (`ID 12`) và `d22_wa20.jpg` child `S5` (`ID 13`):** Áp dụng `occluded` tại `(281, 544)` và `(652, 430)` theo adjudication của Reviewer, khớp hoàn toàn với `exports/after/pose.xml`.
+  - **Đối chiếu bản gộp nhóm (`exports/after/oms.xml`, `exports/after/pose.xml`):** Cả `wa13` (`S3`) và `wa20` (`S5`) đã có box `person` khớp `seat` với pose; kiểm tra cấu trúc bản after cá nhân và `validate_submission` của nhóm đều đạt **0 `ERROR`**. Trạng thái các dòng QC của `quangts2531` trong `qc/review_log.csv` vẫn giữ `open` để Reviewer duyệt và đóng.
+
 ## Bằng chứng
 
 | Ảnh | `image_uid` | Phần gán | Mã annotation (normalize) / CVAT ID | Ghi chú kiểm tra |
 |---|---|---|---|---|
 | `d22_wa06.jpg` | `27536920911a2cff` | OMS (Job #38, frame 5) | `27536920911a2cff-b1` (`child_seat`, `S3`) | 0 ERROR, 0 REVIEW |
 | `d22_wa07.jpg` | `22da5db6e05d25b9` | OMS (Job #38, frame 6) | `22da5db6e05d25b9-b1` (`child_seat`, `S3`) | 0 ERROR, 0 REVIEW |
-| `d22_wa08.jpg` | `2e0451039b057f52` | OMS (Job #38, frame 7) & Pose (Job #42, frame 4) | OMS: `-b1` (`child_seat` S3), `-b2` (`person` child S3, `can_review=true`), `-b3` (`person` adult S5); Pose: `-p1` (S3, CVAT #19), `-p2` (S5, CVAT #1) | 0 ERROR; 1 REVIEW hợp lệ `R_PENDING` ở `-b2`; 2/2 pose `IN_SCOPE` |
+| `d22_wa08.jpg` | `2e0451039b057f52` | OMS (Job #38, frame 7) & Pose (Job #42, frame 4) | OMS: `-b1` (`child_seat` S3), `-b2` (`person` child S3, `belt=not_fastened`, `can_review=true`), `-b3` (`person` adult S5, `occluded=0` ở bản after); Pose: `-p1` (S3, CVAT #19, after: 12 visible/5 occluded), `-p2` (S5, CVAT #1) | 0 ERROR; 1 REVIEW hợp lệ `R_PENDING` ở `-b2`; 2/2 pose `IN_SCOPE` |
 | `d22_wa09.jpg` | `bfbfd55b1e3ce714` | OMS (Job #38, frame 8) & Pose (Job #42, frame 5) | OMS: `-b1` (`child_seat` S3), `-b2` (`person` adult S5); Pose: `-p1` (S5, CVAT #37) | 0 ERROR, 0 REVIEW; pose `IN_SCOPE` (6 visible, 1 occluded, 10 outside) |
 | `d22_wa10.jpg` | `97140d707cb88cbb` | OMS (Job #38, frame 9) | `97140d707cb88cbb-b1` (`item` S3), `-b2` (`item` S5) | 0 ERROR, 0 REVIEW |
-| `d22_wa13.jpg` | `a227a59d85cedf62` | Pose (Job #42, frame 6) | `a227a59d85cedf62-p1` (`person`, `seat=S3`, CVAT #55) | 0 ERROR; `IN_SCOPE` (16 visible, 1 occluded); cần `viewer1102` bổ sung box `person` S3 |
-| `d22_wa20.jpg` | `693a2f20979fcd5f` | Pose (Job #42, frame 7) | `693a2f20979fcd5f-p1` (`person`, `seat=S5`, CVAT #73) | 0 ERROR; `IN_SCOPE` (16 visible, 1 occluded); cần `viewer1102` bổ sung box `person` S5 |
+| `d22_wa13.jpg` | `a227a59d85cedf62` | Pose (Job #42, frame 6) | `a227a59d85cedf62-p1` (`person`, `seat=S3`, CVAT #55, after: ID12 occluded `(281,544)`) | 0 ERROR; `IN_SCOPE` (15 visible, 2 occluded); đã khớp box `person` S3 trong `exports/after/oms.xml` |
+| `d22_wa20.jpg` | `693a2f20979fcd5f` | Pose (Job #42, frame 7) | `693a2f20979fcd5f-p1` (`person`, `seat=S5`, CVAT #73, after: ID13 occluded `(652,430)`) | 0 ERROR; `IN_SCOPE` (15 visible, 2 occluded); đã khớp box `person` S5 trong `exports/after/oms.xml` |
 
 - **Task CVAT local:** `http://localhost:8080/tasks/39` (`class-a-T012-OMS`, Job #38: frames 5–9) và `http://localhost:8080/tasks/40` (`class-a-T012-Pose`, Job #42: frames 4–7).
-- **Bản xuất bàn giao cá nhân (đã bỏ metadata CVAT, chưa phải 4 XML gộp của nhóm):** [exports/personal/2A202603073/oms.xml](../../exports/personal/2A202603073/oms.xml) và [exports/personal/2A202603073/pose.xml](../../exports/personal/2A202603073/pose.xml).
-- **Nhật ký review / đối chiếu:** [qc/review_log.csv](../../qc/review_log.csv) (ghi nhận các mục cần reviewer và `viewer1102` kiểm chéo ở `d22_wa08.jpg`, `d22_wa09.jpg`, `d22_wa10.jpg`, `d22_wa13.jpg`, `d22_wa20.jpg`).
+- **Bản xuất bàn giao cá nhân (đã bỏ metadata CVAT):** bản ban đầu [oms.xml](../../exports/personal/2A202603073/oms.xml), [pose.xml](../../exports/personal/2A202603073/pose.xml); bản sau phản hồi QC [after/oms.xml](../../exports/personal/2A202603073/after/oms.xml), [after/pose.xml](../../exports/personal/2A202603073/after/pose.xml).
+- **Bản gộp nhóm đã đối chiếu:** [exports/after/oms.xml](../../exports/after/oms.xml) và [exports/after/pose.xml](../../exports/after/pose.xml).
+- **Nhật ký review / đối chiếu:** [qc/review_log.csv](../../qc/review_log.csv) (đã bổ sung bằng chứng `belt/harness` `d22_wa08.jpg`, đồng thuận `ID 1/2/7/12` `d22_wa08.jpg` và xác nhận ghép `d22_wa13.jpg`/`d22_wa20.jpg`).
 - **Manifest gói đề đã xác thực SHA-256 (20/20 ảnh khớp):** [qc/pack_manifest.jsonl](../../qc/pack_manifest.jsonl).
