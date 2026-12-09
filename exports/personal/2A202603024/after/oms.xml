@@ -10,7 +10,7 @@
     </box>
   </image>
   <image id="1" name="d22_wa02.jpg" width="960" height="640">
-    <box label="person" source="manual" occluded="0" xtl="508.00" ytl="51.00" xbr="948.00" ybr="639.00" z_order="0">
+    <box label="person" source="manual" occluded="0" xtl="508.00" ytl="51.00" xbr="960.00" ybr="639.00" z_order="0">
       <attribute name="seat">S5</attribute>
       <attribute name="age">adult</attribute>
       <attribute name="belt">not_fastened</attribute>
@@ -18,13 +18,13 @@
     </box>
   </image>
   <image id="2" name="d22_wa03.jpg" width="960" height="640">
-    <box label="person" source="manual" occluded="1" xtl="516.00" ytl="103.00" xbr="818.00" ybr="639.00" z_order="0">
+    <box label="person" source="manual" occluded="0" xtl="516.00" ytl="103.00" xbr="818.00" ybr="639.00" z_order="0">
       <attribute name="seat">S5</attribute>
       <attribute name="age">adult</attribute>
       <attribute name="belt">not_fastened</attribute>
       <attribute name="can_review">false</attribute>
     </box>
-    <box label="person" source="manual" occluded="1" xtl="0.00" ytl="239.00" xbr="393.00" ybr="639.00" z_order="0">
+    <box label="person" source="manual" occluded="0" xtl="0.00" ytl="239.00" xbr="393.00" ybr="639.00" z_order="0">
       <attribute name="seat">S3</attribute>
       <attribute name="age">adult</attribute>
       <attribute name="belt">unknown</attribute>
