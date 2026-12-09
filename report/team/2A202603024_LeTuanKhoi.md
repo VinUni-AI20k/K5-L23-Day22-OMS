@@ -9,23 +9,23 @@
 
 - Đã tạo hai task cá nhân trên CVAT local. Người phụ trách đã review và sửa box OMS trên task #55.
 - Theo phản hồi Quang, đã mở rộng box `wa02`, kiểm và bỏ cờ `occluded` hai người `wa03`, gỡ skeleton S3 ngoài scope và sửa các điểm tai/mắt được nêu. Box `child_seat` S3 `wa05` đã được bổ sung và người phụ trách xác nhận seat.
-- Các vị trí tai bị che là vị trí suy ra; nhờ Quang kiểm lại tọa độ, biên box `wa05` và xác nhận các thay đổi trong `qc/review_log.csv`.
-- Reviewer `quangts2531` đã kiểm trực tiếp ảnh wa01–wa05 và XML cá nhân. Các phát hiện, yêu cầu sửa và trạng thái hiện tại được ghi trong `qc/review_log.csv`; chưa xác nhận các yêu cầu đã được áp dụng vào bản cập nhật.
+- Các vị trí tai bị che là vị trí suy ra. Sau khi Khôi cập nhật PR #8, Reviewer đã kiểm overlay các điểm pose và OMS wa02/wa03; box wa05 vẫn mở để xác nhận rõ hơn biên trong ảnh tối.
+- Reviewer `quangts2531` đã đối chiếu bản cập nhật với ảnh wa01–wa05 và ghi trạng thái theo từng yêu cầu trong `qc/review_log.csv`. Các thay đổi đã kiểm được đánh dấu `fixed`; wa05 vẫn open.
 
 ## Bằng chứng
 
 - CVAT local: task OMS #55 và pose #56.
 - Bản xuất trước và sau chỉnh sửa lần lượt ở `exports/personal/2A202603024/` và `exports/personal/2A202603024/after/`; đã bỏ metadata CVAT và chưa phải bốn XML nộp của nhóm.
-- Checker bản mới: 5 ảnh, 7 box, 3 skeleton, 0 ERROR, 1 REVIEW (`R_PENDING` ở `d22_wa04.jpg`). Kết quả này không xác nhận vị trí box hoặc điểm pose.
+- Checker OMS after: 5 ảnh, 7 box, 0 ERROR, 1 REVIEW (`R_PENDING` ở `d22_wa04.jpg`). Checker pose after: 4 ảnh, 3 skeleton, 0 ERROR, 0 REVIEW. Checker không thay cho kiểm tra vị trí bằng ảnh.
 
 ## Phản hồi kiểm chéo của Reviewer
 
-Reviewer đã xem ảnh gốc và đối chiếu với XML cá nhân trước khi Khôi sửa. Các yêu cầu dưới đây đã được xử lý trên bản cập nhật và đang chờ Reviewer kiểm lại:
+Reviewer đã xem ảnh gốc và đối chiếu với XML cá nhân sau cập nhật Khôi trong PR #8 (merge commit `ac2d054`). Trạng thái các thay đổi đã được cập nhật vào review log:
 
-- **wa01:** OMS không có bất đồng cần sửa. Pose: ID 4–5 (tai) còn trong khung nhưng bị tóc che; sửa trạng thái/điểm theo ảnh thay vì để `outside`.
-- **wa02:** box person S5 kết thúc tại `xbr=948`, trong khi bàn tay còn thấy tới mép ảnh `x=960`; mở rộng box tới phần nhìn thấy.
-- **wa03:** giữ box OMS cho người S3 dù pose không đủ scope; gỡ skeleton S3 vì đầu bị cắt khỏi mép trái và ID 1–5 đều `outside`. Với person S3/S5, xem lại `occluded=1` vì bị cắt bởi mép ảnh không tự nó có nghĩa là occluded. Pose S5 có đầu trong ảnh nhưng ID 2–5 đang `outside`; gán lại trạng thái/điểm mắt và tai theo ảnh.
-- **wa04:** person child và child_seat cùng S3 phù hợp; giữ `can_review=true`, vì vậy `R_PENDING` là cảnh báo đã dự kiến. Pose ID 4–5 là tai bị đệm ghế che; sửa trạng thái theo ảnh thay vì để `outside` nếu còn suy được vị trí.
-- **wa05:** ảnh tối nhưng kiểm tra tăng sáng thấy child_seat trống tại S3. Box nháp đã được thêm trong CVAT; QC cần xác nhận biên box và seat. Không thấy person; không cần skeleton.
+- **wa01:** ID 4–5 của pose được đặt ở vùng tai bị tóc che với trạng thái `occluded`; Reviewer kiểm overlay và xác nhận phù hợp. OMS không có bất đồng cần sửa.
+- **wa02:** box person S5 đã mở rộng từ `xbr=948` tới `xbr=960`; Reviewer kiểm ảnh xác nhận bàn tay còn thấy ở mép ảnh được bao gồm.
+- **wa03:** `occluded=0` đã đặt cho hai person OMS S3/S5. Skeleton S3 đã gỡ vì đầu bị cắt khỏi mép trái và ID 1–5 outside. Pose S5 đã sửa mắt IDs 2–3 thành `visible` và tai IDs 4–5 thành `occluded`; Reviewer kiểm overlay và xác nhận phù hợp.
+- **wa04:** pose tai IDs 4–5 đã đặt `occluded` tại vị trí còn suy được; Reviewer kiểm overlay và xác nhận phù hợp. `R_PENDING` còn lại là cảnh báo OMS dự kiến do `can_review=true`.
+- **wa05:** ảnh tăng sáng xác nhận child_seat trống S3. Box (0,365)–(384,639) đã được thêm; Reviewer kiểm overlay nhưng giữ mục open vì biên ghế trong vùng tối chưa đủ rõ.
 
-Các mục này vẫn open trong review log cho tới khi Reviewer kiểm lại XML sau sửa.
+Các mục wa01–wa04 nêu trên được đánh dấu `fixed` riêng trong review log. Mục wa05 vẫn open; XML after cá nhân chưa được ghép vào XML nhóm.
